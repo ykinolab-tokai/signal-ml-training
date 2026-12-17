@@ -918,7 +918,8 @@ $\boldsymbol{u}+\boldsymbol{w}$ に $\boldsymbol{A}$ を3回掛けた結果を $
 3. **考察**　さらに同じ変換を繰り返すと，ベクトルの向きは $\boldsymbol{u}$ と $\boldsymbol{w}$ のどちらに近づきますか。係数の比の変化をもとに説明してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch06a-basics-of-linear-algebra.md`](../textbook/markdown/ch06a-basics-of-linear-algebra.md)
-- [NumPy linear algebra](https://numpy.org/doc/stable/reference/routines.linalg.html)
-- [NumPy `linalg.eig`](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eig.html)
-- [Matplotlib `Axes.quiver`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.quiver.html)
+
+- [第5回　ベクトルの射影と射影行列](#5-射影)
+- [NumPy　連立一次方程式を解く（`np.linalg.solve`）](https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html)
+- [NumPy　固有値と固有ベクトルを求める（`np.linalg.eig`）](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eig.html)
+- [Matplotlib　ベクトルを矢印で描く（`Axes.quiver`）](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.quiver.html)

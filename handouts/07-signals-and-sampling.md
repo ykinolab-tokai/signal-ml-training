@@ -546,7 +546,8 @@ def quantize(x, n_bits, x_min=-1.0, x_max=1.0):
 3. **考察**　区間全体での絶対誤差の最大値を求めるには，なぜ隣り合う代表値の中点だけを調べればよいのですか。入力を一つの代表値から次の代表値まで動かすと，絶対誤差がどう変わるかに注目してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch13-basics-of-signal-processing.md`](../textbook/markdown/ch13-basics-of-signal-processing.md)
-- [`05-linear-algebra.md`](05-linear-algebra.md)
-- [Matplotlib `Axes.stem`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.stem.html)
-- [NumPy `numpy.vdot`](https://numpy.org/doc/stable/reference/generated/numpy.vdot.html)
+
+- [第7回　サンプリング定理と折り返し](#2-サンプリング定理)
+- [第7回　量子化と量子化誤差](#4-量子化)
+- [NumPy　配列の巡回シフト（`np.roll`）](https://numpy.org/doc/stable/reference/generated/numpy.roll.html)
+- [Matplotlib　離散時間信号を描く（`Axes.stem`）](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.stem.html)

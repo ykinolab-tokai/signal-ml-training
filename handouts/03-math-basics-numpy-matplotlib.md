@@ -626,7 +626,8 @@ $y=2^x+2$ とします。$y$ の候補は $1,2,2.25,3,6$ です。
 3. **考察**　候補を選ぶとき，$y>0$ という条件だけではなぜ不十分ですか。対数をとるときに，式のどの部分が正でなければならないかを説明してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch03-reviewing-elementary-math-with-numpy-and-matplotlib.md`](../textbook/markdown/ch03-reviewing-elementary-math-with-numpy-and-matplotlib.md)
-- [`../textbook/markdown/ch08-applied-matplotlib.md`](../textbook/markdown/ch08-applied-matplotlib.md)
-- [NumPy quickstart](https://numpy.org/doc/stable/user/quickstart.html)
-- [Matplotlib tutorials](https://matplotlib.org/stable/tutorials/index.html)
+
+- [第3回　2次関数とグラフの平行移動](#6-2-次関数とグラフの平行移動)
+- [第3回　対数関数と定義域](#9-対数関数と定義域)
+- [NumPy　ブロードキャストと配列の形](https://numpy.org/doc/stable/user/basics.broadcasting.html)
+- [Matplotlib　グラフの描き方と軸・凡例の設定](https://matplotlib.org/stable/users/explain/quick_start.html)

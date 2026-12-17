@@ -559,6 +559,8 @@ $f(x)=x^3-3x$ を区間 $[-1,1]$ で積分します。
 3. **考察**　台形公式では，各小区間で曲線を線分に置き換えます。それでも区間全体では，近似値が厳密な値と一致するのはなぜですか。原点の左右で対になる小区間に注目して説明してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch04-basics-of-differential.md`](../textbook/markdown/ch04-basics-of-differential.md)
-- [`../textbook/markdown/ch05-basics-of-integral.md`](../textbook/markdown/ch05-basics-of-integral.md)
-- [NumPy numerical routines](https://numpy.org/doc/stable/reference/routines.math.html)
+
+- [第4回　接線の傾きと関数の増減](#1-接線の傾きと関数の増減)
+- [第4回　差分による微分係数の近似](#差分による近似)
+- [第4回　定積分と原始関数](#5-定積分と原始関数)
+- [NumPy　台形公式による数値積分（`np.trapezoid`）](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html)

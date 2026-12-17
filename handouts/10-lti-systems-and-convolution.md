@@ -601,7 +601,8 @@ h = np.array([1., -1.])
 3. **考察**　このフィルタで指定した周波数成分が消えるのはなぜですか。その周波数の正弦波を入力したとき，2サンプル離れた二つの入力値がどのような関係になるかをもとに説明してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch15-basics-of-lti-systems.md`](../textbook/markdown/ch15-basics-of-lti-systems.md)
-- [`08-fourier-transform.md`](08-fourier-transform.md)
-- [NumPy convolution](https://numpy.org/doc/stable/reference/generated/numpy.convolve.html)
-- [SciPy signal processing (`scipy.signal`)](https://docs.scipy.org/doc/scipy/reference/signal.html)
+
+- [第8回　離散フーリエ変換の性質](08-fourier-transform.md#2-dft-の性質)
+- [第10回　畳み込み定理と巡回畳み込み](#4-畳み込み定理)
+- [NumPy　1次元の線形畳み込み（`np.convolve`）](https://numpy.org/doc/stable/reference/generated/numpy.convolve.html)
+- [SciPy　信号処理の関数（`scipy.signal`）](https://docs.scipy.org/doc/scipy/reference/signal.html)

@@ -883,7 +883,7 @@ git status
 
 ## 詰まったときに見る資料
 
+- [第1回　ターミナルで作業場所を確かめる](#3-ターミナルで作業場所を確かめる)
 - [作業場所と保存先](README.md#作業場所と保存先)
-- [教科書　ファイルやディレクトリの基本操作](../textbook/markdown/ch01-basic-operations.md)
 - [uv でプロジェクトの環境を管理する](https://docs.astral.sh/uv/guides/projects/)
 - [Pro Git 日本語版](https://git-scm.com/book/ja/v2)

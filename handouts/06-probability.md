@@ -602,6 +602,8 @@ $x=(1,2,3)$ と $y=(5,3,1)$ を使います。
 3. **考察**　長さの単位が異なるデータで，二つの量の直線的な関係の強さを比べます。このとき，共分散よりも相関係数が適しているのはなぜですか。換算前後の計算結果をもとに説明してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch06b-basics-of-probability-statistics.md`](../textbook/markdown/ch06b-basics-of-probability-statistics.md)
-- [NumPy random sampling](https://numpy.org/doc/stable/reference/random/index.html)
-- [NumPy statistics](https://numpy.org/doc/stable/reference/routines.statistics.html)
+
+- [第6回　中心化と標準化](#5-中心化と標準化)
+- [第6回　共分散と相関係数](#6-共分散と相関係数)
+- [NumPy　確率分布を指定した乱数の生成](https://numpy.org/doc/stable/reference/random/index.html)
+- [NumPy　平均・分散・相関係数などを求める関数](https://numpy.org/doc/stable/reference/routines.statistics.html)

@@ -459,5 +459,7 @@ counters = {"A": shared, "B": shared}
 3. **考察**　各部屋の人数を別々に集計するには，辞書の作り方をどう変えればよいですか。二つのキーが参照するインスタンスに着目して説明してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch02-basics-of-python.md`](../textbook/markdown/ch02-basics-of-python.md)
-- [Python tutorial](https://docs.python.org/3/tutorial/)
+
+- [Pythonチュートリアル　リストとスライス](https://docs.python.org/ja/3.12/tutorial/introduction.html#lists)
+- [Pythonチュートリアル　関数の定義と引数](https://docs.python.org/ja/3.12/tutorial/controlflow.html#defining-functions)
+- [Pythonチュートリアル　クラスとインスタンスの作成](https://docs.python.org/ja/3.12/tutorial/classes.html#class-objects)

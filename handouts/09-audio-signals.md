@@ -706,7 +706,8 @@ def save_spectrograms(D, frames, name):
 3. **考察**　白い縦線で示したフレームごとに，500 Hzと1000 Hzの各成分の強さが異なるのはなぜですか。ハン窓の中心が音の切り替わる前，切り替わる瞬間，切り替わった後のどこにあるかに注目してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch11-introduction-to-soundfile.md`](../textbook/markdown/ch11-introduction-to-soundfile.md)
-- [`../textbook/markdown/ch14-basics-of-spectrum-analysis.md`](../textbook/markdown/ch14-basics-of-spectrum-analysis.md)
-- [librosa documentation](https://librosa.org/doc/latest/index.html)
-- [sounddevice documentation](https://python-sounddevice.readthedocs.io/)
+
+- [第8回　振幅スペクトルと位相スペクトル](08-fourier-transform.md#振幅スペクトルと位相スペクトル)
+- [soundfile　音声ファイルの読み書き](https://python-soundfile.readthedocs.io/en/latest/)
+- [librosa　短時間フーリエ変換（`librosa.stft`）](https://librosa.org/doc/0.11.0/generated/librosa.stft.html)
+- [sounddevice　音信号の再生と録音](https://python-sounddevice.readthedocs.io/)

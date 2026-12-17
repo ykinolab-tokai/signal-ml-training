@@ -465,4 +465,4 @@ trace に使った入力とは batch size の異なる入力で一致を確か�
 - [`advanced/README.md`](advanced/README.md)
 - [`13-sp-projects/01_vad.md`](13-sp-projects/01_vad.md)
 - [`24-experiment-code-engineering.md`](24-experiment-code-engineering.md)
-- PyTorch docs: [`torch.nn.CrossEntropyLoss`](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html), [`torch.jit.trace`](https://docs.pytorch.org/docs/stable/generated/torch.jit.trace.html)
+- PyTorch docs: [`torch.nn.CrossEntropyLoss`](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html), [`torch.jit.trace`](https://docs.pytorch.org/docs/2.7/generated/torch.jit.trace.html)

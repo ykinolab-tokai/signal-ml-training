@@ -489,7 +489,8 @@ Wienerフィルタでは，観測信号の各周波数成分に倍率 $H[k]=P_s[
 3. **考察**　Wienerフィルタの倍率は $H[1]=1/(1+0.25)=0.8$ です。今回求めた倍率と異なるのはなぜですか。誤差を最小にする対象が今回の観測だけかどうかに注目して説明してください。
 
 ## 詰まったときに見る資料
-- [`10-lti-systems-and-convolution.md`](10-lti-systems-and-convolution.md)
-- [`../textbook/markdown/ch13-basics-of-signal-processing.md`](../textbook/markdown/ch13-basics-of-signal-processing.md)
-- [`../textbook/markdown/ch14-basics-of-spectrum-analysis.md`](../textbook/markdown/ch14-basics-of-spectrum-analysis.md)
-- [`../textbook/markdown/ch15-basics-of-lti-systems.md`](../textbook/markdown/ch15-basics-of-lti-systems.md)
+
+- [第6回　標本平均と標本分散](06-probability.md#3-標本と統計量)
+- [第8回　振幅スペクトルと位相スペクトル](08-fourier-transform.md#振幅スペクトルと位相スペクトル)
+- [第10回　フィルタと周波数応答](10-lti-systems-and-convolution.md#5-フィルタと周波数応答)
+- [第11回　Wienerフィルタの倍率の求め方](#6-wiener-フィルタ)

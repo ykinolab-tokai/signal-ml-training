@@ -642,7 +642,8 @@ def save_spectra(R, H, name):
 3. **考察**　ゼロ埋めで5.5 Hzの位置に点が加わっても，矩形窓とハン窓で12 Hzの振幅に差が残るのはなぜですか。ゼロ埋めで観測時間が変わるかどうかに注目してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch14-basics-of-spectrum-analysis.md`](../textbook/markdown/ch14-basics-of-spectrum-analysis.md)
-- [`07-signals-and-sampling.md`](07-signals-and-sampling.md)
-- [`05-linear-algebra.md`](05-linear-algebra.md)
-- [NumPy FFT](https://numpy.org/doc/stable/reference/routines.fft.html)
+
+- [第5回　内積とノルム](05-linear-algebra.md#2-内積とノルム)
+- [第7回　時間シフトなどの信号に対する演算](07-signals-and-sampling.md#3-信号に対する演算)
+- [第8回　有限長の信号と窓関数](#4-有限長の信号と窓関数)
+- [NumPy　離散フーリエ変換と逆変換](https://numpy.org/doc/stable/reference/routines.fft.html)

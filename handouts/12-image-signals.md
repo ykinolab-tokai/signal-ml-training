@@ -926,7 +926,8 @@ def save_pair(before, after, name):
 3. **考察**　このフィルタで，行ごとに明暗が入れ替わる横縞も消せますか。1行の中の画素値の並びと，重みの和に注目して説明してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch12-introduction-to-pillow.md`](../textbook/markdown/ch12-introduction-to-pillow.md)
-- [`../textbook/markdown/ch14-basics-of-spectrum-analysis.md`](../textbook/markdown/ch14-basics-of-spectrum-analysis.md)
-- [`10-lti-systems-and-convolution.md`](10-lti-systems-and-convolution.md)
-- [Pillow handbook](https://pillow.readthedocs.io/en/stable/handbook/index.html)
+
+- [第12回　画像のシフト・反転・回転](#3-2次元信号の演算)
+- [第12回　縞模様と2次元DFT](#4-2次元dft)
+- [第10回　フィルタと周波数応答](10-lti-systems-and-convolution.md#5-フィルタと周波数応答)
+- [Pillow　画像の読み込み・変換・保存](https://pillow.readthedocs.io/en/stable/handbook/index.html)
