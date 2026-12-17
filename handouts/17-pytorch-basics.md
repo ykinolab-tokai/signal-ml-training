@@ -18,7 +18,7 @@ import torch
 from torch import nn
 from pathlib import Path
 
-figure_dir = Path("outputs/exc17")
+figure_dir = Path("outputs/exec17")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
@@ -419,9 +419,9 @@ optimizer は「勾配を使ってパラメータをどう更新するか」を�
 作業場所・保存先・説明の残し方は [共通手順](README.md#作業場所と保存先) に従ってください。
 演習ファイルは，自分の作業リポジトリ（ `~/workspace/signal-ml-work` ）直下の `exercise/` 以下に置いてください。
 以下の相対パスは，自分の作業リポジトリを基準とします。
-ファイル名は `exc授業回2桁_問題番号2桁.py` の形式に統一してください。第17回の第1問であれば，`exercise/exc17_01.py` とします。
-各ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/exc17`）を作成する処理を書いてください。
-図は `figure_dir` に，問題番号を含むファイル名で保存してください。第3問の図であれば，`outputs/exc17/exc17_03.png` とします。
+ファイル名は `exec授業回2桁_問題番号2桁.py` の形式に統一してください。第17回の第1問であれば，`exercise/exec17_01.py` とします。
+各ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/exec17`）を作成する処理を書いてください。
+図は `figure_dir` に，問題番号を含むファイル名で保存してください。第3問の図であれば，`outputs/exec17/exec17_03.png` とします。
 乱数を使う問題では，指定がない限り，データの生成に `rng = np.random.default_rng(0)` を使い，モデルを作る直前に `torch.manual_seed(0)` を実行してください。
 
 基本的にはプログラム (Python) を使って取り組むことを想定しています。
@@ -433,7 +433,7 @@ optimizer は「勾配を使ってパラメータをどう更新するか」を�
 ### 基礎レベル（6問）
 1. tensor の作り方によって，データ型や，NumPy 配列とデータを共有するかどうかが変わることを確かめます。
 
-    1. 次の各式が作る tensor の `shape` と `dtype` を予想してください。`exercise/exc17_01.py` に各式を書き，実際に表示して予想と比較してください。
+    1. 次の各式が作る tensor の `shape` と `dtype` を予想してください。`exercise/exec17_01.py` に各式を書き，実際に表示して予想と比較してください。
 
         - `torch.tensor([1, 2, 3])`
         - `torch.tensor([1.0, 2.0])`
@@ -460,7 +460,7 @@ optimizer は「勾配を使ってパラメータをどう更新するか」を�
 
 2. tensor の形の操作と軸ごとの集計を確かめます。`x = torch.arange(12).reshape(3, 4)` とします。
 
-    1. 次の各式の結果の `shape` を予想してください。`exercise/exc17_02.py` で実際に表示し，予想と比較してください。
+    1. 次の各式の結果の `shape` を予想してください。`exercise/exec17_02.py` で実際に表示し，予想と比較してください。
 
         - `x.sum(dim=0)`
         - `x.sum(dim=1)`
@@ -475,14 +475,14 @@ optimizer は「勾配を使ってパラメータをどう更新するか」を�
 
 3. 自動微分で求めた微分係数を，手計算の値と比べます。
 
-    1. $f(x) = x^3 - 3x$ の導関数を手計算し，$x = 2, -1, 0.5$ における微分係数を求めてください（第4回の基礎第3問と同じ関数です）。`exercise/exc17_03.py` で，自動微分を使って同じ値を求め，手計算の値と比較してください。
+    1. $f(x) = x^3 - 3x$ の導関数を手計算し，$x = 2, -1, 0.5$ における微分係数を求めてください（第4回の基礎第3問と同じ関数です）。`exercise/exec17_03.py` で，自動微分を使って同じ値を求め，手計算の値と比較してください。
     2. $q(x, y) = x^2 + xy + y^2$ の点 $(1, 1)$，$(-2, 1)$ における偏微分 $\dfrac{\partial q}{\partial x}$，$\dfrac{\partial q}{\partial y}$ を手計算してください（第16回の基礎第1問と同じ関数です）。`requires_grad=True` を指定した 2 つの tensor `x`，`y` から $q$ を計算して `backward()` を呼び，`x.grad` と `y.grad` を手計算の値と比較してください。
     3. $x = 2$ の tensor について，$f(x)$ の計算と `backward()` を 2 回繰り返したときの `x.grad` の値を予想してください。実行して確かめ，学習ループで更新のたびに勾配を消去する必要がある理由を説明してください。
-    4. `x = torch.linspace(-2, 2, 101, requires_grad=True)` について `f(x).sum()` を計算し，`backward()` を呼んでください。`x.grad` の各要素が，対応する点における $f'(x)$ の値と一致することを `torch.allclose` で確かめてください。また，`plt.subplots(2, 1, sharex=True)` を使い，上段に $f(x)$ を，下段に `x.grad` を描いて，`outputs/exc17/exc17_03.png` に保存してください。和をとってから微分すると各点の微分係数が得られる理由を説明してください。
+    4. `x = torch.linspace(-2, 2, 101, requires_grad=True)` について `f(x).sum()` を計算し，`backward()` を呼んでください。`x.grad` の各要素が，対応する点における $f'(x)$ の値と一致することを `torch.allclose` で確かめてください。また，`plt.subplots(2, 1, sharex=True)` を使い，上段に $f(x)$ を，下段に `x.grad` を描いて，`outputs/exec17/exec17_03.png` に保存してください。和をとってから微分すると各点の微分係数が得られる理由を説明してください。
 
 4. `nn.Linear` のモデルの損失について，自動微分で求めた勾配を，手計算と数値微分で確かめます。データを `x = torch.linspace(-1, 1, 10).reshape(-1, 1)`，`y = 2 * x + 1` とします。モデルを `model = nn.Linear(1, 1)` とし，`with torch.no_grad():` の中で `model.weight.fill_(0.5)` と `model.bias.fill_(0.0)` を実行して，重みを $w = 0.5$，バイアスを $b = 0$ に設定してください。損失関数は `nn.MSELoss()` とします。
 
-    1. 損失 $L(w, b) = \dfrac{1}{N}\sum_{i=1}^{N}(wx_i + b - y_i)^2$ の偏微分 $\dfrac{\partial L}{\partial w}$，$\dfrac{\partial L}{\partial b}$ を，手計算で式に表してください。`exercise/exc17_04.py` で，その式に $w = 0.5$，$b = 0$ と 10 個のデータを代入した値を NumPy で計算してください。
+    1. 損失 $L(w, b) = \dfrac{1}{N}\sum_{i=1}^{N}(wx_i + b - y_i)^2$ の偏微分 $\dfrac{\partial L}{\partial w}$，$\dfrac{\partial L}{\partial b}$ を，手計算で式に表してください。`exercise/exec17_04.py` で，その式に $w = 0.5$，$b = 0$ と 10 個のデータを代入した値を NumPy で計算してください。
     2. 損失を計算して `backward()` を呼び，`model.weight.grad` と `model.bias.grad` を 1 の値と比較してください。
     3. $w$ についての偏微分を，中心差分で近似してください。`with torch.no_grad():` の中で `model.weight` を $\pm h$ だけ動かして損失を計算し，計算後に元の値に戻してください。$b$ についても同様に，`model.bias` だけを動かして近似してください。刻み幅を $h = 10^{-1}, 10^{-3}, 10^{-5}$ として，自動微分の値との差の絶対値を表示してください。
     4. `model.double()` でモデルを，`x.double()` と `y.double()` でデータを `float64` に変換して，3 と同じ計算を行ってください。どのデータ型と刻み幅で差が大きくなるかを答え，その理由を第4回の桁落ちの説明を使って説明してください。また，この損失では $h = 10^{-1}$ でも差が小さい理由を，損失が $w$，$b$ の 2 次関数であることと，第4回の「刻み幅と誤差」で扱った $f(x) = x^2$ の中心差分の例を使って説明してください。
@@ -490,35 +490,35 @@ optimizer は「勾配を使ってパラメータをどう更新するか」を�
 5. 第16回の勾配降下法を自動微分を使って書き，`torch.optim.SGD` の結果と比べます。基礎第4問と同じデータ，モデル，初期値（$w = 0.5$，$b = 0$）を使い，学習率を $\eta = 0.1$ とします。
 
     1. 基礎第4問の 1 で求めた勾配を使って，1 回目の更新後の $w$ と $b$ を手計算してください。
-    2. `exercise/exc17_05.py` で，`torch.optim` を使わずに勾配降下法の更新を 5 回行ってください。各回では，損失を計算して `backward()` を呼び，`with torch.no_grad():` の中で各パラメータ `p` を `p -= 0.1 * p.grad` で更新してから，勾配を消去してください。各回の更新後の $w$ と $b$ を表示し，1 回目の値を 1 の手計算の結果と比較してください。
+    2. `exercise/exec17_05.py` で，`torch.optim` を使わずに勾配降下法の更新を 5 回行ってください。各回では，損失を計算して `backward()` を呼び，`with torch.no_grad():` の中で各パラメータ `p` を `p -= 0.1 * p.grad` で更新してから，勾配を消去してください。各回の更新後の $w$ と $b$ を表示し，1 回目の値を 1 の手計算の結果と比較してください。
     3. 同じ初期値から，`torch.optim.SGD(model.parameters(), lr=0.1)` を使って 5 回更新してください。5 回後の $w$ と $b$ が 2 の結果と一致することを，`torch.allclose` で確かめてください（計算の順序の違いにより，最後の桁が異なることがあるためです）。また，`optimizer.zero_grad()`，`loss.backward()`，`optimizer.step()` が，2 のどの処理に当たるかをコメントに書いてください。
     4. このデータでは $\sum_i x_i = 0$ であり，$y$ の平均は 1 なので，$\dfrac{\partial L}{\partial b} = 2(b - 1)$ となります。これを使って $b_{k+1} - 1$ を $b_k - 1$ で表し，2 で表示した $b$ の値の変化を説明してください。
 
 6. 学習ループと scheduler を組み合わせて，学習率の変化と損失の下がり方の関係を調べます。`rng = np.random.default_rng(0)` を使い，`x = rng.uniform(-1, 1, size=(50, 1))`，`y = 2 * x + 1 + rng.normal(0, 0.1, size=(50, 1))` で 50 個のデータを作り，`float32` の tensor に変換してください。`torch.manual_seed(0)` を実行してから `model = nn.Linear(1, 1)` を作り，損失関数を `nn.MSELoss()`，optimizer を `torch.optim.SGD(model.parameters(), lr=0.1)`，scheduler を `torch.optim.lr_scheduler.StepLR(optimizer, step_size=10, gamma=0.1)` とします。各ステップでは全データを使って 1 回更新し，`scheduler.step()` は `optimizer.step()` の直後に呼んでください。
 
     1. 30 ステップ学習するとき，ステップ 0〜29 のそれぞれで使われる学習率を予想してください。
-    2. `exercise/exc17_06.py` で 30 ステップ学習し，各ステップの損失を `loss_history` に，そのステップの更新に使った学習率を `lr_history` に記録してください。2 つのリストの長さがともに 30 であることを確かめてください。ステップ 0，9，10，19，20，29 の損失と学習率を表示し，学習率を 1 の予想と比較してください。
-    3. `plt.subplots(2, 1, sharex=True)` を使い，上段に損失を，下段に学習率を，それぞれ `semilogy` で描いて，`outputs/exc17/exc17_06.png` に保存してください。
+    2. `exercise/exec17_06.py` で 30 ステップ学習し，各ステップの損失を `loss_history` に，そのステップの更新に使った学習率を `lr_history` に記録してください。2 つのリストの長さがともに 30 であることを確かめてください。ステップ 0，9，10，19，20，29 の損失と学習率を表示し，学習率を 1 の予想と比較してください。
+    3. `plt.subplots(2, 1, sharex=True)` を使い，上段に損失を，下段に学習率を，それぞれ `semilogy` で描いて，`outputs/exec17/exec17_06.png` に保存してください。
     4. 学習後の重みとバイアスを表示し，第16回と同様に正規方程式を `np.linalg.solve` で解いて求めた最小二乗解と比較してください。図から，損失の下がり方が変わるステップと学習率が変わるステップの対応を読み取り，この設定では 30 ステップで最小二乗解に近づけなかった理由を説明してください。また，optimizer と scheduler の役割の違いをコメントに書いてください。
 
 ### 発展レベル（3問）
 1. 学習ループから `optimizer.zero_grad()` を除くと何が起きるかを調べます。基礎第6問と同じデータ，モデル，初期値を使い，scheduler は使わずに学習率 0.1 で 30 ステップ学習します。
 
     1. `zero_grad()` を除いた場合に，損失の変化がどうなるかを予想してください。
-    2. `exercise/exc17_07.py` で，`zero_grad()` を呼ぶ場合と呼ばない場合の各ステップの損失を記録し，1 枚の図に描いて `outputs/exc17/exc17_07.png` に保存してください。
+    2. `exercise/exec17_07.py` で，`zero_grad()` を呼ぶ場合と呼ばない場合の各ステップの損失を記録し，1 枚の図に描いて `outputs/exec17/exec17_07.png` に保存してください。
     3. `zero_grad()` を呼ばない場合，$k$ 回目の更新に使われる量は，それまでに求めた勾配の和 $\sum_{j=0}^{k}\nabla L(\boldsymbol{\theta}_j)$ になります。このことを使って，損失が単調に減少せず，増減を繰り返す理由を説明してください。
 
 2. ミニバッチを使う確率的勾配降下法で，scheduler が損失の揺れをどう変えるかを調べます。基礎第6問と同じデータを使い，`torch.manual_seed(0)` を実行してから `nn.Linear(1, 1)` を作ります。`rng_batch = np.random.default_rng(1)` とし，第16回の基礎第4問と同様に，各エポックの最初に `perm = rng_batch.permutation(50)` でデータの順番を並べ替え，5 個ずつのミニバッチで 20 エポック（200 回）更新します。optimizer は `torch.optim.SGD(model.parameters(), lr=0.5)` とします。
 
     1. 学習率を 0.5 に固定した場合と，`StepLR(optimizer, step_size=50, gamma=0.1)` で 50 回の更新ごとに学習率を 1/10 にした場合とで，最後の 50 回の更新における損失の揺れ方がどう異なるかを予想してください。
-    2. `exercise/exc17_08.py` で 2 つの条件を実行してください。各更新の直後に，全データでの損失を `with torch.no_grad():` の中で計算して記録してください。2 つの条件の損失を 1 枚の図に `semilogy` で描き，`outputs/exc17/exc17_08.png` に保存してください。
+    2. `exercise/exec17_08.py` で 2 つの条件を実行してください。各更新の直後に，全データでの損失を `with torch.no_grad():` の中で計算して記録してください。2 つの条件の損失を 1 枚の図に `semilogy` で描き，`outputs/exec17/exec17_08.png` に保存してください。
     3. 最後の 50 回の更新における損失の平均と標準偏差を条件ごとに表示し，基礎第6問の 4 で求めた最小二乗解での損失と比較してください。
     4. 2 つの条件の違いを，ミニバッチで求めた勾配のばらつき（第16回）と学習率の大きさに結びつけて説明してください。また，基礎第6問では scheduler によって学習が遅くなったことと合わせて，scheduler が役立つ場面を説明してください。
 
 3. momentum を使うと，第16回の発展第3問で扱った関数の極小点への近づき方がどう変わるかを調べます。$f(x, y) = x^2 + 10y^2$，初期値を $(x_0, y_0) = (-4, 1)$ とします。パラメータを `p = torch.tensor([-4.0, 1.0], requires_grad=True)` とし，`torch.optim.SGD([p], lr=0.02, momentum=...)` で更新します。
 
     1. momentum を 0（通常の勾配降下法），0.5，0.9 とした 3 つの条件のうち，50 回の更新後に極小点 $(0, 0)$ に最も近づくのはどれかを予想してください。
-    2. `exercise/exc17_09.py` で，各条件について 50 回更新し，点 $(x_k, y_k)$ の列を記録してください。`plt.subplots(1, 4, figsize=(16, 4))` を使い，左の 3 つに各条件の軌跡を $f$ の等高線と重ねて描き，右端に原点からの距離 $\sqrt{x_k^2 + y_k^2}$ を 3 条件重ねて `semilogy` で描いてください。軌跡の図では，`ax.set_xlim(-5, 5)`，`ax.set_ylim(-3, 3)`，`ax.set_aspect("equal")` を指定してください。図は `outputs/exc17/exc17_09.png` に保存してください。
+    2. `exercise/exec17_09.py` で，各条件について 50 回更新し，点 $(x_k, y_k)$ の列を記録してください。`plt.subplots(1, 4, figsize=(16, 4))` を使い，左の 3 つに各条件の軌跡を $f$ の等高線と重ねて描き，右端に原点からの距離 $\sqrt{x_k^2 + y_k^2}$ を 3 条件重ねて `semilogy` で描いてください。軌跡の図では，`ax.set_xlim(-5, 5)`，`ax.set_ylim(-3, 3)`，`ax.set_aspect("equal")` を指定してください。図は `outputs/exec17/exec17_09.png` に保存してください。
     3. 1 の予想と結果を比較してください。momentum 0 で $x$ 方向の進みが遅い理由を，第16回の発展第3問の結果を使って説明してください。また，momentum 0.5 で極小点に速く近づく理由と，momentum 0.9 で軌跡が極小点のまわりを回るように振動する理由を，解説の momentum の更新式を使って説明してください。
 
 ## 詰まったときに見る資料

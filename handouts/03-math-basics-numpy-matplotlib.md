@@ -28,7 +28,7 @@ from pathlib import Path
 また， `matplotlib` で作成した図を保存するために，次のように保存先ディレクトリを用意する。
 
 ```python
-figure_dir = Path("outputs/exc03")
+figure_dir = Path("outputs/exec03")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
@@ -501,7 +501,7 @@ print(a + row_offsets[:, np.newaxis])   # 各行に別々の値を加える
 
 **共通の準備**
 
-解説を参考に，解答ファイルの先頭に `import` 文と，図の保存先 `figure_dir`（`outputs/exc03`）を作成するコードを書いてください。
+解説を参考に，解答ファイルの先頭に `import` 文と，図の保存先 `figure_dir`（`outputs/exec03`）を作成するコードを書いてください。
 
 大問1では，角度 $\theta$ にもう一つの角度 $\phi$ を加え，その和の正弦を求めます。
 ここでは，加える角度 $\phi$ を**位相**と呼びます。

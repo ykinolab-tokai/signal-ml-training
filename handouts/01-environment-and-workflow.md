@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
-figure_dir = Path("outputs/exc01")
+figure_dir = Path("outputs/exec01")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
@@ -545,12 +545,12 @@ print(saved_path.resolve())
 
 #### 図が見つからないとき
 
-冒頭の `Path("outputs/exc01")` は相対パスである。
+冒頭の `Path("outputs/exec01")` は相対パスである。
 `mkdir` は，途中の `outputs` も含め，必要なディレクトリを作る。
 `figure_dir / "example_cosine.png"` はその中のファイルを指し，`resolve()` で絶対パスを確かめられる。
 
-例えば，作業リポジトリのルートで実行すると，図は `outputs/exc01/` に保存される。
-一方，ターミナルで `cd exercise` を実行し，そこから同じスクリプトを起動すると，図は作業リポジトリの `exercise/outputs/exc01/` に保存される。
+例えば，作業リポジトリのルートで実行すると，図は `outputs/exec01/` に保存される。
+一方，ターミナルで `cd exercise` を実行し，そこから同じスクリプトを起動すると，図は作業リポジトリの `exercise/outputs/exec01/` に保存される。
 保存先が予想と違ったら，`Path.cwd()` の表示を確認する。
 
 ### 9. 変更を Git で記録し，GitHub に送る
@@ -619,7 +619,7 @@ Git では，作業の流れごとに名前を付けて履歴を分けられる�
 
 **解答の書き方**
 
-3問分の解答を，選んだレベルのファイルにまとめます。図は `outputs/exc01/` に保存します。
+3問分の解答を，選んだレベルのファイルにまとめます。図は `outputs/exec01/` に保存します。
 どちらのパスも[作業リポジトリ](README.md#作業場所と保存先)のルートを基準とします。
 `# 大問1` のようなコメントで区切り，次の順に進めます。別のレポートは不要です。
 
@@ -689,7 +689,7 @@ print(saved_path.resolve())
 `image_name = "exec01_basics_sine.png"` と書き，その下に[大問2で使うコード](#作図用コード)を追記してください。
 
 1. **予想**　大問1で表示された現在地と `figure_dir` をもとに，図の保存先を絶対パスで書いてください。
-2. **実行**　`python exercise/exec01_basics.py` を実行し，`(400,)` と図の絶対パスを確認してください。`outputs/exc01/exec01_basics_sine.png` を開き，図を確かめてください。
+2. **実行**　`python exercise/exec01_basics.py` を実行し，`(400,)` と図の絶対パスを確認してください。`outputs/exec01/exec01_basics_sine.png` を開き，図を確かめてください。
 3. **考察**　スクリプトがある `exercise` の下に図が保存されなかったのはなぜですか。現在地と相対パスの関係から説明してください。
 
 #### 大問3　記録するファイルを選ぶ
@@ -699,7 +699,7 @@ print(saved_path.resolve())
 
     ```bash
     git status --untracked-files=all
-    git add exercise/exec01_basics.py outputs/exc01/exec01_basics_sine.png
+    git add exercise/exec01_basics.py outputs/exec01/exec01_basics_sine.png
     git status
     ```
 
@@ -742,7 +742,7 @@ print(saved_path.resolve())
     git add exercise/exec01_standard.py
     git status --untracked-files=all
     git diff --cached --stat
-    git add outputs/exc01/exec01_standard_sine.png
+    git add outputs/exec01/exec01_standard_sine.png
     git status
     git diff --cached --stat
     ```
@@ -772,11 +772,11 @@ print(saved_path.resolve())
 `image_name = "exec01_advanced_sine.png"` と書き，その下に[大問2で使うコード](#作図用コード)を追記してください。
 `__file__` は実行中のスクリプトのパスです。`Path(__file__).resolve()` で絶対パスを求め，`.parent` で一つ上のディレクトリをたどれます。
 
-解答ファイルの冒頭にある `figure_dir = Path("outputs/exc01")` の1行を，次の2行に置き換えてください。直後の `mkdir` の行は残します。
+解答ファイルの冒頭にある `figure_dir = Path("outputs/exec01")` の1行を，次の2行に置き換えてください。直後の `mkdir` の行は残します。
 
 ```python
 repository_dir = Path(__file__).resolve().parent.parent
-figure_dir = repository_dir / "outputs" / "exc01"
+figure_dir = repository_dir / "outputs" / "exec01"
 ```
 
 1. **予想**　書き換えたスクリプトをルートと `exercise` から実行すると，図の保存先はそれぞれどのような絶対パスになりますか。
@@ -797,7 +797,7 @@ figure_dir = repository_dir / "outputs" / "exc01"
 2. **実行**　まず，次のコマンドで解答ファイルと図を選んでください。
 
     ```bash
-    git add exercise/exec01_advanced.py outputs/exc01/exec01_advanced_sine.png
+    git add exercise/exec01_advanced.py outputs/exec01/exec01_advanced_sine.png
     ```
 
     解答ファイルの末尾に `# 保存先を確認した` と書いて保存し，次の三つの表示を比べてください。

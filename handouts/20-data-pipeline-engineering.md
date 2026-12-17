@@ -18,7 +18,7 @@ from torch import nn
 from torch.utils.data import Dataset, DataLoader, Subset, TensorDataset
 from pathlib import Path
 
-figure_dir = Path("outputs/exc20")
+figure_dir = Path("outputs/exec20")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
@@ -376,9 +376,9 @@ print(model.weight.item(), model.bias.item())   # 約 2.98 約 1.00
 作業場所・保存先・説明の残し方は [共通手順](README.md#作業場所と保存先) に従ってください。
 演習ファイルは，自分の作業リポジトリ（ `~/workspace/signal-ml-work` ）直下の `exercise/` 以下に置いてください。
 以下の相対パスは，自分の作業リポジトリを基準とします。
-ファイル名は `exc授業回2桁_問題番号2桁.py` の形式に統一してください。第20回の第1問であれば，`exercise/exc20_01.py` とします。
-各ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/exc20`）を作成する処理を書いてください。
-図は `figure_dir` に，問題番号を含むファイル名で保存してください。第3問の図であれば，`outputs/exc20/exc20_03.png` とします。
+ファイル名は `exec授業回2桁_問題番号2桁.py` の形式に統一してください。第20回の第1問であれば，`exercise/exec20_01.py` とします。
+各ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/exec20`）を作成する処理を書いてください。
+図は `figure_dir` に，問題番号を含むファイル名で保存してください。第3問の図であれば，`outputs/exec20/exec20_03.png` とします。
 他の問題で定義したクラスや関数を使う場合は，その定義を同じファイルにも書いてください。
 モデルを作る直前には `torch.manual_seed(0)` を実行してください。
 
@@ -396,7 +396,7 @@ print(model.weight.item(), model.bias.item())   # 約 2.98 約 1.00
     labels = np.arange(10) % 2
     ```
 
-    1. `exercise/exc20_01.py` で，`features` と `labels` を受け取り，それぞれを `torch.float32` と `torch.int64` の tensor として属性に保持する Dataset `ArrayDataset(features, labels)` を定義してください。`__getitem__` は，番号 `index` の入力と正解の組を返すようにします。
+    1. `exercise/exec20_01.py` で，`features` と `labels` を受け取り，それぞれを `torch.float32` と `torch.int64` の tensor として属性に保持する Dataset `ArrayDataset(features, labels)` を定義してください。`__getitem__` は，番号 `index` の入力と正解の組を返すようにします。
     2. `dataset = ArrayDataset(features, labels)` について，`len(dataset)` と `dataset[3]` の値，`dataset[3]` の入力と正解の shape を予想してから表示してください。
     3. `dataset[-1]` が返す値を予想してから表示してください。また，`dataset[10]` を実行すると何が起きるかを確かめてください（他の処理とは分けて実行してください）。
     4. `TensorDataset` で同じデータの Dataset を作り，`dataset[3]` と同じ値が返ることを確かめてください。最後に，`len(dataset)` と `dataset[3]` と書いたときに，`ArrayDataset` のどのメソッドがどの引数で呼ばれているかを説明してください。
@@ -404,7 +404,7 @@ print(model.weight.item(), model.bias.item())   # 約 2.98 約 1.00
 2. DataLoader が作るバッチの数と shape，shuffle による順番を確かめます。基礎第1問の `dataset` を使います。
 
     1. `batch_size=4`，`shuffle=False` の DataLoader について，バッチの数と，各バッチの入力と正解の shape を予想してください。また，`drop_last=True` も指定した場合のバッチの数を予想してください。
-    2. `exercise/exc20_02.py` で 2 つの DataLoader を作り，`len(loader)` と各バッチの shape を表示して，1 の予想と比較してください。
+    2. `exercise/exec20_02.py` で 2 つの DataLoader を作り，`len(loader)` と各バッチの shape を表示して，1 の予想と比較してください。
     3. `batch_size=4`，`shuffle=True`，`generator=torch.Generator().manual_seed(0)` の DataLoader で 2 エポック分のバッチを取り出し，各エポックで取り出されたサンプルの番号を順に表示してください。サンプルの番号は，入力の先頭の列を 3 で割ると求められます。各エポックの番号を小さい順に並べ替えると 0 から 9 になることを確かめてください。
     4. 同じシードの generator で DataLoader を作り直し，最初のエポックの順番が，3 の 1 エポック目と一致することを確かめてください。3 で 2 エポック目の順番が 1 エポック目と異なった理由と，作り直すと同じ順番が再現される理由を説明してください。
 
@@ -421,7 +421,7 @@ print(model.weight.item(), model.bias.item())   # 約 2.98 約 1.00
     ```
 
     1. `make_stripe(0, 4, 0)` の 1 行目（`image[0, 0]`）の 16 個の値を手計算してください。また，`make_stripe(1, 4, 0)` の 1 列目（`image[0, :, 0]`）の値を手計算し，1 行目（`image[0, 0]`）の値がどうなるかを答えてください。`line.repeat(size, 1)` は，`line` を縦に `size` 個並べた shape `(size, size)` の tensor を返します。
-    2. `exercise/exc20_03.py` で，次の `__init__` を持つ Dataset `StripeDataset` を定義してください。`__getitem__` は，番号 `index` のラベル，周期，位相から `make_stripe` で作った画像と，Python の整数に変換したラベル `int(self.labels[index])` の組を返すようにします。
+    2. `exercise/exec20_03.py` で，次の `__init__` を持つ Dataset `StripeDataset` を定義してください。`__getitem__` は，番号 `index` のラベル，周期，位相から `make_stripe` で作った画像と，Python の整数に変換したラベル `int(self.labels[index])` の組を返すようにします。
 
         ```python
         class StripeDataset(Dataset):
@@ -435,7 +435,7 @@ print(model.weight.item(), model.bias.item())   # 約 2.98 約 1.00
                     self.phases = np.zeros(n, dtype=np.int64)
         ```
 
-    3. `StripeDataset(8, seed=0)` の 8 枚の画像を `plt.subplots(2, 4)` で並べ，各画像のタイトルにラベルと周期を書いて，`outputs/exc20/exc20_03.png` に保存してください。画像は `ax.imshow(image[0], cmap="gray")` で描けます。図を見て，ラベル 0 と 1 がそれぞれ縦縞と横縞になっていることを確かめてください。
+    3. `StripeDataset(8, seed=0)` の 8 枚の画像を `plt.subplots(2, 4)` で並べ，各画像のタイトルにラベルと周期を書いて，`outputs/exec20/exec20_03.png` に保存してください。画像は `ax.imshow(image[0], cmap="gray")` で描けます。図を見て，ラベル 0 と 1 がそれぞれ縦縞と横縞になっていることを確かめてください。
     4. `batch_size=4` の DataLoader から取り出したバッチの入力と正解の shape と dtype を予想してから表示してください。入力の shape の 4 つの軸がそれぞれ何を表すかを説明してください。また，`__getitem__` で返した Python の整数が，バッチではどのような tensor になったかを答えてください。
 
 4. augmentation が，縦縞と横縞のラベルを保つかを確かめます。基礎第3問の `make_stripe(0, 6, 1)`（縦縞）と `make_stripe(1, 6, 1)`（横縞）を使います。
@@ -446,7 +446,7 @@ print(model.weight.item(), model.bias.item())   # 約 2.98 約 1.00
         - 横方向に 3 画素の巡回シフト `torch.roll(image, shifts=3, dims=2)`
         - 90° 回転 `torch.rot90(image, k=1, dims=[1, 2])`
 
-    2. `exercise/exc20_04.py` で，2 枚の画像と，それぞれに 3 つの変換を施した画像を，`plt.subplots(2, 4)`（各行が元の画像と 3 つの変換後の画像）で描き，`outputs/exc20/exc20_04.png` に保存してください。変換後の画像の shape も表示してください。
+    2. `exercise/exec20_04.py` で，2 枚の画像と，それぞれに 3 つの変換を施した画像を，`plt.subplots(2, 4)`（各行が元の画像と 3 つの変換後の画像）で描き，`outputs/exec20/exec20_04.png` に保存してください。変換後の画像の shape も表示してください。
     3. 画像のすべての行が 1 行目と等しければ 0（縦縞），すべての列が 1 列目と等しければ 1（横縞），どちらでもなければ -1 を返す関数 `stripe_label(image)` を定義してください。すべての行が 1 行目と等しいかどうかは，ブロードキャスト（第3回）を使って `torch.all(image == image[:, :1, :])` で調べられます。6 枚の変換後の画像に適用し，1 の予想と比較してください。
     4. 縦縞と横縞を分類するタスクで，augmentation として使える変換と使えない変換を，3 の結果に基づいて答えてください。また，使えない変換を augmentation として学習に使うと，学習データにどのような問題が起こるかを説明してください。
 
@@ -460,14 +460,14 @@ print(model.weight.item(), model.bias.item())   # 約 2.98 約 1.00
     train_idx, val_idx = perm[:80], perm[80:]
     ```
 
-    1. `exercise/exc20_05.py` で，`features[train_idx]` から列ごとの平均と標準偏差（`ddof=0`）を計算して表示してください。また，100 人全員から計算した列ごとの平均と標準偏差も表示して比較してください。
+    1. `exercise/exec20_05.py` で，`features[train_idx]` から列ごとの平均と標準偏差（`ddof=0`）を計算して表示してください。また，100 人全員から計算した列ごとの平均と標準偏差も表示して比較してください。
     2. 基礎第1問の `ArrayDataset` に，入力に適用する関数を受け取る引数 `transform`（既定値は `None`）を追加し，`transform` が `None` でなければ `__getitem__` で入力に適用するように変更してください。1 で train から計算した平均と標準偏差を tensor にして `mean` と `std` とし，`transform=lambda x: (x - mean) / std` を渡した Dataset を作ってください。`lambda x: 式` は，`x` を受け取って式の値を返す関数を 1 行で書く書き方です（`def` で定義した関数を渡してもかまいません）。この Dataset を `Subset` で train と validation に分けてください。
     3. 標準化後の train と validation の入力の，列ごとの平均と標準偏差を予想してから表示してください。validation の平均が 0，標準偏差が 1 にならないことを確かめ，それが誤りではない理由を説明してください。
     4. 1 で比べた 2 種類の統計量の差は小さくても，100 人全員から計算した統計量を前処理に使ってはいけない理由を，データリークと validation の役割から説明してください。
 
 6. 長さの異なるデータをバッチにまとめる collate 関数を作ります。長さ $n=3, 5, 2, 4, 6$ の 5 個の系列 `torch.arange(1, n + 1, dtype=torch.float32)` と，ラベル `[0, 1, 0, 1, 1]` を順に返す Dataset を使います。
 
-    1. `exercise/exc20_06.py` でこの Dataset を定義し，`batch_size=2` の DataLoader（collate 関数は既定のもの）からバッチを取り出すと何が起きるかを予想してから確かめてください（他の処理とは分けて実行してください）。
+    1. `exercise/exec20_06.py` でこの Dataset を定義し，`batch_size=2` の DataLoader（collate 関数は既定のもの）からバッチを取り出すと何が起きるかを予想してから確かめてください（他の処理とは分けて実行してください）。
     2. 解説の `pad_collate` を，パディングした系列，長さ，ラベルの 3 つを返すように変更し，`collate_fn` に渡してください。各バッチのパディング後の shape と長さを予想してから表示してください。
     3. 5 個の系列の平均を手計算してください。次に，各バッチについて `padded.mean(dim=1)` と，パディングした要素を除いて求めた平均を表示し，手計算の結果と比較してください。パディングした要素を除くには，`torch.arange(padded.shape[1]) < lengths[:, None]` で作った真偽値の tensor（マスク）を `padded` に掛けて和をとり，長さで割ります。
     4. `padded.mean(dim=1)` が元の系列の平均と一致する系列と一致しない系列があることを確かめ，その理由を説明してください。また，マスクの shape がブロードキャスト（第3回）の規則でどのように決まるかを説明してください。
@@ -477,19 +477,19 @@ print(model.weight.item(), model.bias.item())   # 約 2.98 約 1.00
 
     1. Dataset を受け取り，`__getitem__` で縦方向と横方向にそれぞれ 0 以上 16 未満のランダムな画素数だけ巡回シフトした画像を返す Dataset `RandomShiftDataset` を定義してください。ずらす量は `torch.randint` で決めます。2 つの軸は `torch.roll(x, shifts=(sy, sx), dims=(1, 2))` で同時にずらせます。
     2. augmentation を使わない場合と，train の Dataset を `RandomShiftDataset` で包んだ場合のそれぞれについて，test の正解率を予想してください。
-    3. `exercise/exc20_07.py` で，2 つの条件のそれぞれについて，`batch_size=4`，`shuffle=True`，`generator=torch.Generator().manual_seed(0)` の DataLoader，`nn.CrossEntropyLoss`，`torch.optim.Adam(lr=1e-2)` を使って 100 エポック学習させてください。各エポックの train の損失（解説の第6節の方法で求めた平均）と test の正解率を記録し，左に train の損失（`ax.semilogy`），右に test の正解率を描いて，2 つの条件を重ねた図を `outputs/exc20/exc20_07.png` に保存してください。最後に，augmentation を使わない train の 16 枚に対する正解率と，test の正解率を表示してください。
+    3. `exercise/exec20_07.py` で，2 つの条件のそれぞれについて，`batch_size=4`，`shuffle=True`，`generator=torch.Generator().manual_seed(0)` の DataLoader，`nn.CrossEntropyLoss`，`torch.optim.Adam(lr=1e-2)` を使って 100 エポック学習させてください。各エポックの train の損失（解説の第6節の方法で求めた平均）と test の正解率を記録し，左に train の損失（`ax.semilogy`），右に test の正解率を描いて，2 つの条件を重ねた図を `outputs/exec20/exec20_07.png` に保存してください。最後に，augmentation を使わない train の 16 枚に対する正解率と，test の正解率を表示してください。
     4. 2 の予想と結果を比較してください。augmentation を使わない場合に train の正解率が高くても test の正解率が低い理由と，augmentation によって test の正解率が上がる理由を，train と test の画像の違いから説明してください。また，augmentation を使った場合の train の損失が，使わない場合より大きく，不規則に変動する理由を説明してください。
 
 2. データパイプラインで使う乱数と，結果の再現性を確かめます。
 
-    1. `exercise/exc20_08.py` で，`StripeDataset(16, seed=0)` に対して，`batch_size=4`，`shuffle=True` の DataLoader を，`generator` のシードを 0，0，1 として 3 つ作ってください。それぞれから 1 エポック分のラベルの並びを表示し，どの 2 つが一致するかを確かめてください。
+    1. `exercise/exec20_08.py` で，`StripeDataset(16, seed=0)` に対して，`batch_size=4`，`shuffle=True` の DataLoader を，`generator` のシードを 0，0，1 として 3 つ作ってください。それぞれから 1 エポック分のラベルの並びを表示し，どの 2 つが一致するかを確かめてください。
     2. 発展第1問の augmentation を使う学習を，エポック数を 5 として同じ設定で 2 回実行し，各エポックの test の正解率が完全に一致することを確かめてください。
     3. 2 の 2 回目だけ，`torch.manual_seed(0)` を `torch.manual_seed(1)` に変えて実行してください。学習を始める前のモデルの最初の層の重みと，最初のバッチの入力が，1 回目と一致するかを `torch.equal` で確かめてください。`RandomShiftDataset` のずらす量がどの乱数で決まっているかに着目して，結果を説明してください。
     4. この回のデータパイプラインとモデルの学習の結果を再現できるようにするために固定すべき乱数を，1〜3 の結果に基づいてすべて挙げてください。
 
 3. augmentation がラベルを保つかどうかは，タスクの定義によって変わることを確かめます。縦縞と横縞を分類するタスクに加えて，縞の周期が 4 か 8 かを分類するタスクを考えます。
 
-    1. `exercise/exc20_09.py` で，画像の縞の周期を返す関数 `stripe_period(image)` を作ってください。基礎第4問の `stripe_label` で縞の向きを調べ，値が変化する方向の 1 行（縦縞なら `image[0, 0]`，横縞なら `image[0, :, 0]`）を取り出して，同じ値が続く長さの最大値を 2 倍した値を返すようにします。隣り合う要素の値が異なる位置は，`line[1:] != line[:-1]` で求められます。`make_stripe` で作った周期 4，6，8 の画像に対して，正しい周期を返すことを確かめてください。
+    1. `exercise/exec20_09.py` で，画像の縞の周期を返す関数 `stripe_period(image)` を作ってください。基礎第4問の `stripe_label` で縞の向きを調べ，値が変化する方向の 1 行（縦縞なら `image[0, 0]`，横縞なら `image[0, :, 0]`）を取り出して，同じ値が続く長さの最大値を 2 倍した値を返すようにします。隣り合う要素の値が異なる位置は，`line[1:] != line[:-1]` で求められます。`make_stripe` で作った周期 4，6，8 の画像に対して，正しい周期を返すことを確かめてください。
     2. 基礎第4問の 3 つの変換のそれぞれについて，向きのラベルと周期のラベルを保つかを予想してください。
     3. ラベル 0 と 1，周期 4 と 8，位相 0 から 7 のすべての組み合わせ（32 枚）の画像を `make_stripe` で作り，3 つの変換のそれぞれについて，変換の前後で向きが一致した画像の枚数と，周期が一致した画像の枚数を表にして表示してください。2 の予想と比較してください。
     4. 3 の結果から，90° 回転を augmentation として使えるタスクと使えないタスクを答え，変換がラベルを保つかどうかがタスクの定義で決まる理由を説明してください。

@@ -21,7 +21,7 @@ from PIL import Image
 from scipy import signal
 from pathlib import Path
 
-figure_dir = Path("outputs/exc12")
+figure_dir = Path("outputs/exec12")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
@@ -784,7 +784,7 @@ def save_pair(before, after, name):
     plt.close(fig)
 ```
 
-`save_pair` は，処理前の画像を左に，処理後の画像を右に並べた図を `outputs/exc12` に保存します。
+`save_pair` は，処理前の画像を左に，処理後の画像を右に並べた図を `outputs/exec12` に保存します。
 画素の座標は **（行，列）** の順で表します。左上を $(0,0)$ とし，下に進むと行番号が，右に進むと列番号が増えます。
 
 - **大問1**　`marked` は，猫の目の周りを150行150列に切り出し，1画素に目印を付けた画像です。通常の画素と区別するため，目印の画素値を $-1$ にしています。`save_pair` は目印を赤丸で囲み，その座標を図に表示します。

@@ -15,7 +15,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-figure_dir = Path("outputs/exc08")
+figure_dir = Path("outputs/exec08")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
@@ -520,7 +520,7 @@ DFTの計算には `np.fft.fft` を，逆変換には `np.fft.ifft` を使って
 大問3で使う `tone` は，5.5 Hzの余弦波を64 Hzで1秒間標本化した信号です。
 矩形窓では64点すべての値が1です。配列 `w` は64点のハン窓を表します。
 `save_spectra` には，矩形窓を掛けた信号のDFT `R`，ハン窓を掛けた信号のDFT `H`，ファイル名をこの順に渡してください。
-この関数は，DFTの各成分の絶対値を窓関数の値の総和で割って正規化します。二つの振幅スペクトルを1枚の図にまとめ，`outputs/exc08` に保存します。
+この関数は，DFTの各成分の絶対値を窓関数の値の総和で割って正規化します。二つの振幅スペクトルを1枚の図にまとめ，`outputs/exec08` に保存します。
 
 ```python
 x = np.array([3., 2., 1., 0.])

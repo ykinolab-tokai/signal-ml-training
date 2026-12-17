@@ -18,7 +18,7 @@ from torch import nn
 from torch.utils.data import Dataset, DataLoader
 from pathlib import Path
 
-figure_dir = Path("outputs/exc21")
+figure_dir = Path("outputs/exec21")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
@@ -452,12 +452,12 @@ $P$ には，カーネルの大きさが 1 の畳み込み層（1×1 の畳み�
 作業場所・保存先・説明の残し方は [共通手順](README.md#作業場所と保存先) に従ってください。
 演習ファイルは，自分の作業リポジトリ（ `~/workspace/signal-ml-work` ）直下の `exercise/` 以下に置いてください。
 以下の相対パスは，自分の作業リポジトリを基準とします。
-ファイル名は `exc授業回2桁_問題番号2桁.py` の形式に統一してください。第21回の第1問であれば，`exercise/exc21_01.py` とします。
-各ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/exc21`）を作成する処理を書いてください。
-図は `figure_dir` に，問題番号を含むファイル名で保存してください。第1問の図であれば，`outputs/exc21/exc21_01.png` とします。
+ファイル名は `exec授業回2桁_問題番号2桁.py` の形式に統一してください。第21回の第1問であれば，`exercise/exec21_01.py` とします。
+各ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/exec21`）を作成する処理を書いてください。
+図は `figure_dir` に，問題番号を含むファイル名で保存してください。第1問の図であれば，`outputs/exec21/exec21_01.png` とします。
 解説の `DIRECTIONS`，`CLASS_NAMES`，`draw_line`，`LineDataset`，`SmallCNN`，`train_one_epoch`，`evaluate`，`confusion_matrix` は，解説の冒頭の `import` 文とともに `exercise/line_cnn.py` に保存してください。
 各問題のファイルでは，`from line_cnn import LineDataset, SmallCNN` のように読み込んで使ってください。
-`python exercise/exc21_04.py` のように実行すると，実行したファイルと同じディレクトリにある `line_cnn.py` を読み込めます。
+`python exercise/exec21_04.py` のように実行すると，実行したファイルと同じディレクトリにある `line_cnn.py` を読み込めます。
 `exercise/line_cnn.py` は第23回でも使います。
 乱数の指定がない場合は，モデルを作る直前に `torch.manual_seed(0)` を実行し，学習用の `DataLoader` には `shuffle=True` と `generator=torch.Generator().manual_seed(0)` を指定してください。
 
@@ -477,7 +477,7 @@ $P$ には，カーネルの大きさが 1 の畳み込み層（1×1 の畳み�
     - (e) `nn.MaxPool2d(2)`
 
     1. (a)〜(e) のそれぞれについて，`x` を入力したときの出力の形と，学習するパラメータの数を手計算してください。
-    2. `exercise/exc21_01.py` で各層に `x` を入力し，出力の `shape` と `sum(p.numel() for p in layer.parameters())` を表示して，1 の結果と比較してください。
+    2. `exercise/exec21_01.py` で各層に `x` を入力し，出力の `shape` と `sum(p.numel() for p in layer.parameters())` を表示して，1 の結果と比較してください。
     3. (b) と同じ大きさの入力と出力を結ぶ全結合層 `nn.Linear(3 * 32 * 32, 16 * 32 * 32)` のパラメータの数を手計算してください。この層は大きいため，プログラムで作る必要はありません。
     4. 3 の結果を (b) のパラメータの数と比べてください。畳み込み層のパラメータの数がはるかに少ない理由を，解説の局所性と重み共有を使って説明してください。
 
@@ -488,7 +488,7 @@ $P$ には，カーネルの大きさが 1 の畳み込み層（1×1 の畳み�
     $$
 
     1. `nn.Conv2d(1, 1, kernel_size=3, bias=False)` の重みを $\boldsymbol{k}$ にして `x` を入力したときの，出力の形と，出力の左上の値を手計算してください。
-    2. `exercise/exc21_02.py` で，解説の例と同様に `torch.no_grad()` の中で重みに $\boldsymbol{k}$ を代入し，出力を表示して 1 の結果と比較してください。
+    2. `exercise/exec21_02.py` で，解説の例と同様に `torch.no_grad()` の中で重みに $\boldsymbol{k}$ を代入し，出力を表示して 1 の結果と比較してください。
     3. 同じ入力とカーネルを 2 次元の NumPy 配列にして（例：`x[0, 0].numpy()`），`scipy.signal.correlate2d` と `scipy.signal.convolve2d` に `mode="valid"` を指定して計算してください。どちらが `nn.Conv2d` の出力と一致するかを確かめてください。
     4. 出力のすべての値が同じになる理由を，`x` の値が右へ 1 画素進むごとに 1 増えることと，$\boldsymbol{k}$ の各行の形から説明してください。また，`convolve2d` の結果の符号が `nn.Conv2d` の出力と逆になる理由を，カーネルの反転を使って説明してください。
     5. カーネルを `torch.ones(3, 3) / 9` に変えて，3 と同じ比較を行ってください。浮動小数点数の比較には `np.allclose` を使ってください。このカーネルでは相互相関と畳み込みの結果が一致する理由を説明してください。
@@ -498,30 +498,30 @@ $P$ には，カーネルの大きさが 1 の畳み込み層（1×1 の畳み�
     畳み込み → 畳み込み → `nn.AvgPool2d(2)` → 畳み込み → `nn.AvgPool2d(2)` → 畳み込み
 
     1. 解説の漸化式を使い，各層の出力の $j_l$ と $r_l$ を手計算して表にしてください。
-    2. `exercise/exc21_03.py` で，このモデルを `nn.Sequential` で作ってください。解説の例と同様に，すべての畳み込み層の重みを 1 に，バイアスを 0 にしてください。pooling 層は重みを持たないため，各層が畳み込み層かどうかを `isinstance(layer, nn.Conv2d)` で判定してください。
+    2. `exercise/exec21_03.py` で，このモデルを `nn.Sequential` で作ってください。解説の例と同様に，すべての畳み込み層の重みを 1 に，バイアスを 0 にしてください。pooling 層は重みを持たないため，各層が畳み込み層かどうかを `isinstance(layer, nn.Conv2d)` で判定してください。
     3. `x = torch.ones(1, 1, 64, 64, requires_grad=True)` を入力し，出力 `y` の形を確認してください。そのうえで，出力の中央付近の値 `y[0, 0, 8, 8]` に対して `backward()` を呼んでください。
-    4. `x.grad[0, 0]` で 0 でない要素が並ぶ範囲の行数と列数を求め，1 で求めた最後の層の $r_l$ と比較してください。また，`x.grad[0, 0]` を `imshow` で表示し，`outputs/exc21/exc21_03.png` に保存してください。
+    4. `x.grad[0, 0]` で 0 でない要素が並ぶ範囲の行数と列数を求め，1 で求めた最後の層の $r_l$ と比較してください。また，`x.grad[0, 0]` を `imshow` で表示し，`outputs/exec21/exec21_03.png` に保存してください。
     5. 2 つの `nn.AvgPool2d` を `nn.MaxPool2d` に変えると，4 の範囲がどう変わるかを予想してから確かめてください。max pooling では，勾配が各領域で最大値をとった 1 つの位置だけに伝わることと，この入力ではすべての値が等しいことから，結果を説明してください。
 
 4. `LineDataset` が作る画像とラベル，`DataLoader` が作るバッチを確かめます。`train_set = LineDataset(n_per_class=250, seed=0)` と `test_set = LineDataset(n_per_class=50, seed=1)` を使います。
 
-    1. `train_set` と `test_set` の要素数，`train_set[0]` の画像の形と dtype，ラベルの値と dtype を予想してください。`exercise/exc21_04.py` で表示して確かめてください。
-    2. 各クラスから 2 枚ずつ，計 8 枚の画像を `plt.subplots(2, 4)` で並べてください。各画像のタイトルにはクラス名 `CLASS_NAMES[label]` を付け，`outputs/exc21/exc21_04.png` に保存してください。クラス $c$ の画像は，`train_set` の `250 * c` 番目から並んでいます。`imshow` には形 `(32, 32)` の配列（例：`image[0]`）を渡し，`cmap="gray"` を指定してください。
+    1. `train_set` と `test_set` の要素数，`train_set[0]` の画像の形と dtype，ラベルの値と dtype を予想してください。`exercise/exec21_04.py` で表示して確かめてください。
+    2. 各クラスから 2 枚ずつ，計 8 枚の画像を `plt.subplots(2, 4)` で並べてください。各画像のタイトルにはクラス名 `CLASS_NAMES[label]` を付け，`outputs/exec21/exec21_04.png` に保存してください。クラス $c$ の画像は，`train_set` の `250 * c` 番目から並んでいます。`imshow` には形 `(32, 32)` の配列（例：`image[0]`）を渡し，`cmap="gray"` を指定してください。
     3. `loader = DataLoader(train_set, batch_size=32, shuffle=True, generator=torch.Generator().manual_seed(0))` について，`len(loader)` の値を予想してから確かめてください。また，最初のバッチの画像とラベルの `shape` を表示してください。
     4. 最初のバッチに含まれる各クラスの枚数を `torch.bincount(labels, minlength=4)` で数えてください。`shuffle=False` にすると最初のバッチのラベルがどうなるかを予想してから確かめ，学習で `shuffle=True` を指定する理由を説明してください。
 
 5. `SmallCNN` で `LineDataset` の 4 クラス分類を学習させ，損失・正解率・混同行列で結果を評価します。基礎第4問の `train_set` と `test_set` を使い，損失関数を `nn.CrossEntropyLoss()`，optimizer を `torch.optim.Adam(model.parameters(), lr=1e-2)`，バッチサイズを 32 とします。
 
-    1. 4 クラスの logits がすべて等しいときの cross-entropy を手計算してください（第18回）。`exercise/exc21_05.py` で，学習前のモデルの `train_set` 全体に対する損失を `torch.no_grad()` の中で計算し，手計算の値と比較してください。全体の画像とラベルは，`train_set.images` と `train_set.labels` で取り出せます。
+    1. 4 クラスの logits がすべて等しいときの cross-entropy を手計算してください（第18回）。`exercise/exec21_05.py` で，学習前のモデルの `train_set` 全体に対する損失を `torch.no_grad()` の中で計算し，手計算の値と比較してください。全体の画像とラベルは，`train_set.images` と `train_set.labels` で取り出せます。
     2. `SmallCNN` を 5 エポック学習させてください。各エポックについて，`train_one_epoch` が返す平均損失と，`test_set` に対する正解率を表示してください。1 エポックの学習にかかった時間も `time.perf_counter()` で測って表示してください。
-    3. `plt.subplots(1, 2)` を使い，左にエポックごとの平均損失を，右にエポックごとの正解率を描いて，`outputs/exc21/exc21_05.png` に保存してください。
+    3. `plt.subplots(1, 2)` を使い，左にエポックごとの平均損失を，右にエポックごとの正解率を描いて，`outputs/exec21/exec21_05.png` に保存してください。
     4. 第2エポックの終了時と第5エポックの終了時に，`test_set` に対する混同行列を表示してください。第2エポックの時点で，どのクラスの画像がどのクラスと予測されていたかを答えてください。また，正解率だけでは分からず，混同行列から分かることを説明してください。
-    5. `test_set[0]`，`test_set[50]`，`test_set[100]`，`test_set[150]` の 4 枚について予測クラスを求め，画像を並べてタイトルに予測クラスと正解クラスを表示した図を `outputs/exc21/exc21_05_predictions.png` に保存してください。1 枚の画像を入力するときは，`image.unsqueeze(0)` で形を `(1, 1, 32, 32)` にしてください（第17回）。
+    5. `test_set[0]`，`test_set[50]`，`test_set[100]`，`test_set[150]` の 4 枚について予測クラスを求め，画像を並べてタイトルに予測クラスと正解クラスを表示した図を `outputs/exec21/exec21_05_predictions.png` に保存してください。1 枚の画像を入力するときは，`image.unsqueeze(0)` で形を `(1, 1, 32, 32)` にしてください（第17回）。
 
 6. skip connection の有無による違いを，同じ入力に対する出力で確かめます。解説の `ResidualBlock` から足し算 `x +` を除き，`self.conv2(torch.relu(self.conv1(x)))` を返す `PlainBlock` を作ってください。
 
     1. `PlainBlock(8)` と `ResidualBlock(8)` のパラメータの数を手計算してください。
-    2. `exercise/exc21_06.py` で，`torch.manual_seed(0)` の直後に `x = torch.randn(2, 8, 32, 32)` を作り，続けて `PlainBlock(8)` と `ResidualBlock(8)` を作ってください。`x` を 2 つの block に入力し，出力の形とパラメータの数を表示して，1 の結果と比較してください。
+    2. `exercise/exec21_06.py` で，`torch.manual_seed(0)` の直後に `x = torch.randn(2, 8, 32, 32)` を作り，続けて `PlainBlock(8)` と `ResidualBlock(8)` を作ってください。`x` を 2 つの block に入力し，出力の形とパラメータの数を表示して，1 の結果と比較してください。
     3. 各 block の出力 `out` について，入力との差の平均 `(out - x).abs().mean()` を表示してください。`x.abs().mean()` も表示してください。2 つの block の値の大小を予想してから確かめ，理由を `x + F(x)` の形から説明してください。
     4. `nn.init.zeros_` で `ResidualBlock` の `conv2` の重みとバイアスを 0 にしてから `x` を入力し，出力が `x` と完全に一致することを `torch.equal` で確かめてください。`PlainBlock` の `conv2` を同様に 0 にした場合の出力も表示してください。この結果から，residual block が入力からの変化量を学習するとみなせる理由を説明してください。
 
@@ -529,21 +529,21 @@ $P$ には，カーネルの大きさが 1 の畳み込み層（1×1 の畳み�
 1. 全結合層だけのモデルと CNN を，学習時に現れなかった位置の線分で比べます。
 
     1. `exercise/line_cnn.py` の `LineDataset` に，線分の中心の列番号の範囲を指定する引数 `col_range=None` を追加してください。`col_range=(low, high)` のときは列番号を `rng.integers(low, high)` で決め，`None` のときは解説と同じ範囲から決めます。行番号は，これまでどおり列番号より先に決めてください。`col_range=None` のときに変更前と同じ画像が作られることを，`torch.equal` で確かめてください。
-    2. `exercise/exc21_07.py` で，中心が画像の左半分にある `train_set = LineDataset(250, seed=0, col_range=(4, 16))` と `left_test = LineDataset(50, seed=1, col_range=(4, 16))`，右半分にある `right_test = LineDataset(50, seed=2, col_range=(16, 28))` を作ってください。
+    2. `exercise/exec21_07.py` で，中心が画像の左半分にある `train_set = LineDataset(250, seed=0, col_range=(4, 16))` と `left_test = LineDataset(50, seed=1, col_range=(4, 16))`，右半分にある `right_test = LineDataset(50, seed=2, col_range=(16, 28))` を作ってください。
     3. 全結合層だけのモデル `nn.Sequential(nn.Flatten(), nn.Linear(32 * 32, 64), nn.ReLU(), nn.Linear(64, 4))` のパラメータの数を手計算し，プログラムで確かめてください。また，`SmallCNN` のパラメータの数と比べてください。
     4. 2 つのモデルを，基礎第5問と同じ条件で `train_set` を使って 5 エポック学習させてください。`train_set`，`left_test`，`right_test` に対する正解率を表にして表示してください。実行前に，各モデルの `right_test` に対する正解率を予想してください。
     5. 全結合層だけのモデルの `right_test` に対する正解率が低い理由を，そのモデルの重みが画素の位置ごとに異なることから説明してください。また，`SmallCNN` では学習時と異なる位置の線分も正しく分類できる理由を，重み共有と global average pooling を使って説明してください。
 
 2. block を深く重ねたときの勾配の大きさを，skip connection の有無で比べます。
 
-    1. `exercise/exc21_08.py` で，`depth` を 1，5，10，20 とし，基礎第6問の `PlainBlock(8)` を `depth` 個重ねたモデル `nn.Sequential(*[PlainBlock(8) for _ in range(depth)])` を作ってください。`*` は，リストの要素を別々の引数として渡す記法です。各 `depth` について，`torch.manual_seed(0)` の直後にモデルを作り，続けて `x = torch.randn(4, 8, 16, 16)` を作ってください。
+    1. `exercise/exec21_08.py` で，`depth` を 1，5，10，20 とし，基礎第6問の `PlainBlock(8)` を `depth` 個重ねたモデル `nn.Sequential(*[PlainBlock(8) for _ in range(depth)])` を作ってください。`*` は，リストの要素を別々の引数として渡す記法です。各 `depth` について，`torch.manual_seed(0)` の直後にモデルを作り，続けて `x = torch.randn(4, 8, 16, 16)` を作ってください。
     2. 出力 `out` から損失 `out.pow(2).mean()` を計算して `backward()` を呼び，入力に最も近い畳み込み層の重みの勾配のノルム `model[0].conv1.weight.grad.norm()` を表示してください。`ResidualBlock(8)` を重ねたモデルについても，同じ計算をしてください。
-    3. 横軸を `depth`，縦軸を勾配のノルムとした片対数グラフ（`ax.semilogy`）に 2 種類の block の結果を描き，`outputs/exc21/exc21_08.png` に保存してください。
+    3. 横軸を `depth`，縦軸を勾配のノルムとした片対数グラフ（`ax.semilogy`）に 2 種類の block の結果を描き，`outputs/exec21/exec21_08.png` に保存してください。
     4. `PlainBlock` を重ねると勾配のノルムがどう変化するかを，誤差逆伝播法で各層の微分が掛け合わされること（第19回）と結びつけて説明してください。また，`ResidualBlock` では勾配が小さくなりにくい理由を，解説の $1 + F'(x)$ を使って説明してください。
 
 3. チャネルの数と解像度が変わる residual block を実装します。入力の形を `(2, 8, 32, 32)`，出力の形を `(2, 16, 16, 16)` とし，$F$ を `nn.Conv2d(8, 16, kernel_size=3, stride=2, padding=1)`，ReLU，`nn.Conv2d(16, 16, kernel_size=3, padding=1)` の順に重ねた処理とします。
 
-    1. `exercise/exc21_09.py` で，`torch.manual_seed(0)` の直後に `x = torch.randn(2, 8, 32, 32)` を作り，$F$ を `nn.Sequential` で作って `F(x)` の形を表示してください。`x + F(x)` を計算すると何が起きるかを予想してから確かめてください。エラーになる処理は，他の処理と分けて実行してください。
+    1. `exercise/exec21_09.py` で，`torch.manual_seed(0)` の直後に `x = torch.randn(2, 8, 32, 32)` を作り，$F$ を `nn.Sequential` で作って `F(x)` の形を表示してください。`x + F(x)` を計算すると何が起きるかを予想してから確かめてください。エラーになる処理は，他の処理と分けて実行してください。
     2. `self.conv1`，`self.conv2`，`self.shortcut` を属性に持ち，`self.shortcut(x) + self.conv2(torch.relu(self.conv1(x)))` を返すクラス `DownBlock(in_channels, out_channels)` を，`nn.Module` を継承して実装してください。解説の $P$ にあたる `self.shortcut` は `nn.Conv2d(in_channels, out_channels, kernel_size=1, stride=2)` とします。`DownBlock(8, 16)` の出力の形が `(2, 16, 16, 16)` になることを確かめてください。
     3. `DownBlock(8, 16)` のパラメータの数を，`conv1`，`conv2`，`shortcut` に分けて手計算し，プログラムで確かめてください。
     4. `P = block.shortcut` の重みの形を表示してください。`W = P.weight[:, :, 0, 0]`，`b = P.bias` として，`P(x)[0, :, 3, 5]` と `W @ x[0, :, 6, 10] + b` が一致することを `torch.allclose` で確かめてください。この結果を使って，1×1 の畳み込みが各位置で行う計算を，第5回の行列とベクトルの積で説明してください。また，出力の位置 `(3, 5)` が入力の位置 `(6, 10)` に対応する理由を，ストライドから説明してください。

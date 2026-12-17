@@ -34,7 +34,7 @@ import soundfile as sf
 import librosa
 from pathlib import Path
 
-figure_dir = Path("outputs/exc09")
+figure_dir = Path("outputs/exec09")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
@@ -557,7 +557,7 @@ f = np.where(n < 3200, 500, 1000)
 x = 0.25 * np.sin(2 * np.pi * f * n / fs)
 ```
 
-大問1では，WAVファイルを `outputs/exc09` に保存します。音を再生する場合は，あらかじめPCの音量を下げてください。
+大問1では，WAVファイルを `outputs/exec09` に保存します。音を再生する場合は，あらかじめPCの音量を下げてください。
 音を再生しなくても，計算結果や図からすべての問いに答えられます。
 
 大問2・3では，WAVファイルに記録したサンプリング周波数にかかわらず，最初に作った `x` と `fs = 8000` を使ってください。
@@ -566,7 +566,7 @@ x = 0.25 * np.sin(2 * np.pi * f * n / fs)
 窓関数にはハン窓（`window="hann"`）を使います。各フレームの時刻がその中心を指すように，`center=True` を指定してください。
 
 次の関数に，STFTの結果 `D`，注目するフレームの番号を並べたリスト `frames`，保存先のファイル名 `name` を渡してください。
-この関数は，同じSTFTの結果からスペクトログラム（上段）とメルスペクトログラム（下段）を作り，1枚の図として `outputs/exc09` に保存します。
+この関数は，同じSTFTの結果からスペクトログラム（上段）とメルスペクトログラム（下段）を作り，1枚の図として `outputs/exec09` に保存します。
 白い縦線は，指定したフレームの中心時刻を示します。複数のフレームを指定すると，音が切り替わる前後を拡大して表示します。
 
 ```python

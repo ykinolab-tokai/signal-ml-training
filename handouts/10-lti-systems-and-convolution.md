@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 from scipy import signal
 
-figure_dir = Path("outputs/exc10")
+figure_dir = Path("outputs/exec10")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
