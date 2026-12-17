@@ -784,167 +784,117 @@ $\boldsymbol{D}$ は固有値を固有ベクトルに対応する順に並べた
 
 ## 演習
 
-演習ファイルは，自分の作業リポジトリ（ `~/workspace/signal-ml-work` ）直下の `exercise/` 以下に置いてください。
-以下の相対パスは，自分の作業リポジトリを基準とします。
-ファイル名は `exc授業回2桁_問題番号2桁.py` の形式に統一してください。第5回の第1問であれば，`exercise/exc05_01.py` とします。
-各ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/exc05`）を作成する処理を書いてください。
-図は `figure_dir` に，問題番号を含むファイル名で保存してください。第2問の図であれば，`outputs/exc05/exc05_02.png` とします。
-ベクトルや図形を描く図では，`ax.set_aspect("equal")` で縦軸と横軸の目盛りの間隔をそろえてください。
+基礎・標準・発展から**一つのレベル**を選び，そのレベルの**大問3問（計9小問）**に取り組んでください。
+どのレベルでも，直線への射影，線形変換と連立一次方程式，固有ベクトルを使った対角化を扱います。
+表の下にある「共通の準備」を済ませてから，選んだレベルに進んでください。
 
-基本的にはプログラム (Python) を使って取り組むことを想定しています。
-ただし，次の 2 種類の指示がある問題は，プログラムを実行する前に自分で考えてください。
+| レベル | 取り組む内容 | 解答ファイル |
+| --- | --- | --- |
+| [基礎](#基礎レベル大問3問) | 式とNumPyの関数を使い，ベクトルの向きや長さの変化を確かめる | `exercise/exec05_basics.py` |
+| [標準](#標準レベル大問3問) | 行列を使って射影や変換前の座標を求め，対角化の意味を考える | `exercise/exec05_standard.py` |
+| [発展](#発展レベル大問3問) | 元の点を特定できない変換や，変換を繰り返したときの方向を調べる | `exercise/exec05_advanced.py` |
 
-- **予想してください**：実行前に結果を予想してコメントに書き，実行後に予想と一致したか，一致しなかった場合はその理由を追記してください。
-- **手計算してください**：コンピュータを使わずに計算し，途中の式と答えをコメントに書いてください。そのうえで NumPy で計算した結果と比較してください。
+[作業リポジトリ](README.md#作業場所と保存先)に，選んだレベルの解答ファイルを1本作ってください。
+`# 大問1` のようにコメントで区切り，各大問を次の順に進めてください。
 
-### 基礎レベル（10問）
-1. ベクトルや行列を NumPy の配列で表すときは，形の違いに注意する必要があります。次の各式が作る配列の `shape` を予想してください。`exercise/exc05_01.py` に各式を書き，実際に表示して予想と比較してください。
+- **手計算**　コードを実行する前に，計算の過程と答えをコメントに書きます。
+- **実装**　Pythonで計算し，手計算の結果と比べます。
+- **考察**　得られた結果を根拠に，問いへの答えを1〜2文でコメントに書きます。
 
-    - `np.array([3, 4])`
-    - `np.array([3, 4]).reshape(2, 1)`
-    - `np.array([3, 4]).reshape(1, 2)`
-    - `np.array([3, 4]).T`
-    - `np.array([3, 4]).reshape(2, 1).T`
-    - `np.array([[1, 2, 3], [4, 5, 6]]).T`
-    - `np.array([[1, 2, 3], [4, 5, 6]])[:, 1]`
+**共通の準備**
 
-    さらに，次の 2 つにも取り組んでください。
+解説の冒頭にある `import numpy as np` に続けて，次の配列を用意してください。
+ベクトルは1次元配列で表します。内積と行列積には `@` を使えます。
+`np.column_stack([u, w])` は，`u` と `w` をこの順に列として並べた行列を作ります。
 
-    1. 4 つ目の式で，転置しても形が変わらない理由を説明してください。
-    2. `M = np.array([[1, 2, 3], [4, 5, 6]])` について，`M.T[2, 0]` の値を予想してから表示してください。数式の成分の関係 $(\boldsymbol{M}^\top)_{ij} = m_{ji}$ と，NumPy の添字の対応を説明してください。
+```python
+u = np.array([1., 1.])
+w = np.array([1., -1.])
+A = np.array([[3., 1.], [1., 3.]])
+```
 
-2. ベクトルの和とスカラー倍を，式と図の両方で確かめます。$\boldsymbol{u} = (1, 2)^\top$，$\boldsymbol{v} = (3, -1)^\top$ とします。
+「$\boldsymbol{u}$ への射影」とは，原点を通り $\boldsymbol{u}$ の向きに伸びる直線への射影のことです。
 
-    1. $\boldsymbol{u} + \boldsymbol{v}$，$\boldsymbol{u} - \boldsymbol{v}$，$2\boldsymbol{u} - 3\boldsymbol{v}$ を手計算してください。
-    2. `exercise/exc05_02.py` で，1 の 3 つのベクトルを NumPy で計算し，手計算の結果と比較してください。
-    3. $\boldsymbol{u}$，$\boldsymbol{v}$，$\boldsymbol{u} + \boldsymbol{v}$ を，原点を始点とする矢印として 1 枚の図に描いてください。さらに，$\boldsymbol{u}$ の終点を始点として $\boldsymbol{v}$ と同じ成分の矢印を描き加え，`outputs/exc05/exc05_02.png` に保存してください。
-    4. 図を見て，$\boldsymbol{u} + \boldsymbol{v}$ の矢印が，$\boldsymbol{u}$ と $\boldsymbol{v}$ を 2 辺とする平行四辺形の対角線になっていることを確認してください。$\boldsymbol{u}$ の終点に $\boldsymbol{v}$ をつないでも，$\boldsymbol{v}$ の終点に $\boldsymbol{u}$ をつないでも同じ点に着く理由を，成分の計算から説明してください。
-    5. $\boldsymbol{w} = (5, 3)^\top$ を $\boldsymbol{u}$ と $\boldsymbol{v}$ の線形結合 $c_1\boldsymbol{u} + c_2\boldsymbol{v}$ で表すときの係数 $c_1$，$c_2$ を手計算してください。成分ごとに式を立てると，$c_1$，$c_2$ についての連立方程式になります。求めた係数で $c_1\boldsymbol{u} + c_2\boldsymbol{v}$ を計算し，$\boldsymbol{w}$ と一致することを確かめてください。
+### 基礎レベル（大問3問）
 
-3. 内積とノルムから，2 つのベクトルのなす角を求めます。基礎第2問と同じく，$\boldsymbol{u} = (1, 2)^\top$，$\boldsymbol{v} = (3, -1)^\top$ とします。
+#### 大問1　内積から射影を求める
 
-    1. $\boldsymbol{u}^\top\boldsymbol{v}$，$\lVert\boldsymbol{u}\rVert$，$\lVert\boldsymbol{v}\rVert$，$\cos\theta$ を手計算してください。根号は残したままでかまいません。また，内積の符号から，なす角 $\theta$ が鋭角と鈍角のどちらかを答えてください。
-    2. `exercise/exc05_03.py` で，`@` と `np.linalg.norm` を使って 1 の値を計算し，比較してください。さらに，`np.arccos` と `np.degrees` を使って $\theta$ を度数法で表示し，1 の答えと矛盾しないことを確かめてください。
-    3. $\boldsymbol{u}$ と直交する単位ベクトルを 2 つ手計算で求めてください。求めた 2 つのベクトルについて，$\boldsymbol{u}$ との内積が 0，ノルムが 1 であることを NumPy で確かめてください。
-    4. $3\boldsymbol{u}$ と $\boldsymbol{v}$ のなす角の $\cos$ の値を予想してください。実際に計算して確かめ，$\cos\theta$ がベクトルの長さによらない理由を，内積とノルムの式から説明してください。
+$\boldsymbol{v}=(4,2)^\top$ を $\boldsymbol{u}$ に射影します。
 
-4. 行列積の定義と，計算できる形の規則を確かめます。$\boldsymbol{A} = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$，$\boldsymbol{B} = \begin{pmatrix} 0 & 1 \\ 2 & 1 \end{pmatrix}$，$\boldsymbol{x} = (1, -1)^\top$ とします。
+1. **手計算**　$\boldsymbol{p}=\dfrac{\boldsymbol{u}^\top\boldsymbol{v}}{\boldsymbol{u}^\top\boldsymbol{u}}\boldsymbol{u}$ に値を代入し，射影 $\boldsymbol{p}$ を求めてください。
+2. **実装**　`v = np.array([4., 2.])` とします。二つの内積を `@` で計算し，射影を表す配列 `p` を表示してください。
+3. **考察**　射影の二つの成分が同じ値になるのはなぜですか。$\boldsymbol{u}$ の成分に注目して説明してください。
 
-    1. $\boldsymbol{A}\boldsymbol{x}$，$\boldsymbol{A}\boldsymbol{B}$，$\boldsymbol{B}\boldsymbol{A}$ を手計算してください。
-    2. `exercise/exc05_04.py` で `A @ x`，`A @ B`，`B @ A`，`A * B` を計算し，1 の結果と比較してください。`A @ B` と `B @ A` が異なること，`A * B` が行列積と異なることを確認し，`A * B` が何を計算しているかを説明してください。
-    3. `A @ x` が，`A` の各行と `x` の内積を並べたベクトル，および `A` の列の線形結合 `x[0] * A[:, 0] + x[1] * A[:, 1]` の両方と一致することを確かめてください。
-    4. 次の形の配列どうしの `@` の結果の形を予想してください。計算できない場合は，その理由を答えてください。`np.ones` で各形の配列を作って確かめてください。計算できない組み合わせは，他の組み合わせとは分けて実行してください。
+#### 大問2　変換前の点を求める
 
-        | 左の配列の形 | 右の配列の形 |
-        | --- | --- |
-        | `(3, 2)` | `(2, 4)` |
-        | `(4,)` | `(4, 2)` |
-        | `(2, 3)` | `(3,)` |
-        | `(5,)` | `(5,)` |
-        | `(3, 2)` | `(3, 2)` |
+点 $\boldsymbol{x}=(x_1,x_2)^\top$ を行列 $\boldsymbol{A}$ で変換すると，$\boldsymbol{b}=(5,7)^\top$ に移りました。
 
-    5. $(\boldsymbol{A}\boldsymbol{B})^\top$ が $\boldsymbol{B}^\top\boldsymbol{A}^\top$ と一致し，$\boldsymbol{A}^\top\boldsymbol{B}^\top$ とは一致しないことを確かめてください。`np.array_equal(p, q)` は，2 つの配列の形とすべての要素が等しいときに `True` を返します。
+1. **手計算**　$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ を成分で書くと，$3x_1+x_2=5$，$x_1+3x_2=7$ です。この連立一次方程式を解いて，元の点 $\boldsymbol{x}$ を求めてください。
+2. **実装**　変換後の座標を配列 `b` に入れ，`np.linalg.solve(A, b)` で求めた元の点を表示してください。
+3. **考察**　変換後の第1成分 $5$ を $3$ で割っても，元の $x_1$ が求まらないのはなぜですか。1本目の式から説明してください。
 
-5. 行列による平面の変換を図で確かめます。回転 $\boldsymbol{R} = \boldsymbol{R}(30^\circ)$，拡大縮小 $\boldsymbol{S} = \begin{pmatrix} 2 & 0 \\ 0 & 0.5 \end{pmatrix}$，せん断 $\boldsymbol{H} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ の 3 つの変換を考えます。
+#### 大問3　固有ベクトルは何倍に伸びるか
 
-    1. 各行列による $\boldsymbol{e}_1 = (1, 0)^\top$ と $\boldsymbol{e}_2 = (0, 1)^\top$ の移り先を手計算してください。$\cos 30^\circ = \sqrt{3}/2$，$\sin 30^\circ = 1/2$ を使ってください。
-    2. 3 つの行列の行列式を手計算し，それぞれの変換で面積が何倍になるかを答えてください。また，3 つの変換のうち，長さと角度をどちらも保つ変換はどれかを予想してください。
-    3. `exercise/exc05_05.py` で，3 つの行列を作ってください。角度はラジアンで `np.pi / 6` と書けます。さらに，解説の単位正方形 `square` と，単位円周上の 100 点を作ってください。単位円周上の点は，`t = np.linspace(0, 2 * np.pi, 100)` に対して `np.column_stack([np.cos(t), np.sin(t)])` とすると，形 `(100, 2)` の配列として作れます。
-    4. `plt.subplots(1, 3, figsize=(12, 4))` を使い，変換ごとに 1 つの subplot に，変換前の正方形と円，変換後の正方形と円を重ねて描いてください。図は `outputs/exc05/exc05_05.png` に保存してください。
-    5. `np.linalg.det` で 3 つの行列の行列式を計算し，2 の手計算の結果と比較してください。
-    6. 図を見て，2 の予想が正しかったかを確かめてください。また，面積の倍率だけでは長さや角度が保たれるかを判断できない理由を，1 で求めた $\boldsymbol{e}_1$，$\boldsymbol{e}_2$ の移り先の長さと，2 つの移り先のなす角を使って説明してください。
+行列 $\boldsymbol{P}$ の第1列に $\boldsymbol{u}$，第2列に $\boldsymbol{w}$ を並べます。
+この二つのベクトルは $\boldsymbol{A}$ の固有ベクトルです。
 
-6. 2 つの変換を続けて施すとき，順序によって結果が変わることを確かめます。$\boldsymbol{R} = \boldsymbol{R}(90^\circ)$，$\boldsymbol{S} = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ とします。
+1. **手計算**　$\boldsymbol{A}\boldsymbol{w}$ を計算し，$\boldsymbol{w}$ の何倍になるかを求めてください。
+2. **実装**　`P = np.column_stack([u, w])` とします。`np.linalg.inv(P)` と行列積を使って $\boldsymbol{P}^{-1}\boldsymbol{A}\boldsymbol{P}$ を計算し，右下の成分を表示してください。
+3. **考察**　$\boldsymbol{w}$ の方向に伸びる倍率が，対角行列の右下に現れるのはなぜですか。$\boldsymbol{P}$ の列の順序から説明してください。
 
-    1. $\boldsymbol{R}$ の各成分を手計算で求め，$\boldsymbol{R}\boldsymbol{S}$ と $\boldsymbol{S}\boldsymbol{R}$ を手計算してください。
-    2. 「先に $\boldsymbol{S}$ で横に 2 倍してから，$\boldsymbol{R}$ で回転する」合成変換は，$\boldsymbol{R}\boldsymbol{S}$ と $\boldsymbol{S}\boldsymbol{R}$ のどちらで表されるかを答えてください。
-    3. `exercise/exc05_06.py` で，4 点 $(1, 0)$，$(1, 2)$，$(2, 1.5)$，$(1, 1)$ を行として並べた配列 `flag` を作ってください。この 4 点を順に結ぶと，旗の形になります。
-    4. `flag` を $\boldsymbol{R}\boldsymbol{S}$ と $\boldsymbol{S}\boldsymbol{R}$ のそれぞれで変換し，元の旗と重ねて 1 枚の図に描いて，`outputs/exc05/exc05_06.png` に保存してください。描く前に，2 つの変換後の旗で，旗竿（最初の 2 点を結ぶ線分）の長さと旗の部分の大きさがそれぞれどうなるかを予想してください。
-    5. 図で見られた違いを，「どちらの変換を先に施したか」を使って説明してください。また，`flag @ S.T @ R.T` と `flag @ (R @ S).T` が一致することを `np.allclose` で確かめ，その理由を説明してください。
+### 標準レベル（大問3問）
 
-7. ベクトルを，ある向きの成分とそれに直交する成分に分解します。$\boldsymbol{u} = (2, 1)^\top$，$\boldsymbol{v} = (1, 3)^\top$ とします。
+#### 大問1　射影と残差の向きを調べる
 
-    1. $\boldsymbol{v}$ の $\boldsymbol{u}$ への射影 $\mathrm{proj}_{\boldsymbol{u}}\boldsymbol{v}$ と，残差 $\boldsymbol{r} = \boldsymbol{v} - \mathrm{proj}_{\boldsymbol{u}}\boldsymbol{v}$ を手計算してください。また，$\boldsymbol{u}^\top\boldsymbol{r} = 0$ を確かめ，点 $(1, 3)$ と $\boldsymbol{u}$ の向きの直線との距離を求めてください。
-    2. `exercise/exc05_07.py` で 1 の値を NumPy で計算し，比較してください。
-    3. 射影行列 $\boldsymbol{P}$ を手計算してください。`np.outer` を使って `P` を計算し，`P @ v` が 1 の射影と一致すること，`P @ P` が `P` と一致することを `np.allclose` で確かめてください。
-    4. $\boldsymbol{P}\boldsymbol{P} = \boldsymbol{P}$ となる理由を，「直線上にある点を射影すると何が起きるか」という観点から説明してください。
-    5. `np.outer(u, u)` の代わりに `u @ u.T` と書いたときの結果を予想し，実際に表示して確かめてください。
-    6. $\boldsymbol{u}$ の向きの直線，$\boldsymbol{v}$，射影，残差を 1 枚の図に描き，`outputs/exc05/exc05_07.png` に保存してください。直線は，`t = np.linspace(-1, 2, 2)` の各値 $t$ に対する点 $t\,\boldsymbol{u}$ を結んで描けます。残差は，射影の終点を始点とする矢印として描いてください。図で，残差の矢印が直線と直交し，$\boldsymbol{v}$ の終点に届いていることを確認してください。
+$\boldsymbol{v}=(3,1)^\top$ を $\boldsymbol{u}$ に射影します。
 
-8. 逆行列を使って連立一次方程式を解き，逆行列を持たない行列を調べます。
+1. **手計算**　内積を使って，射影 $\boldsymbol{p}$ を求めてください。
+2. **実装**　`u` の向きの直線への射影行列を作り，`v = np.array([3., 1.])` に掛けて得た射影を表示してください。
+3. **考察**　残差 $\boldsymbol{v}-\boldsymbol{p}$ と $\boldsymbol{u}$ は直交していますか。求めた射影を使い，二つのベクトルの内積を根拠に説明してください。
 
-    1. 連立一次方程式 $2x_1 + x_2 = 5$，$x_1 + 3x_2 = 10$ を $\boldsymbol{A}\boldsymbol{x} = \boldsymbol{b}$ の形で書いてください。$\boldsymbol{A}$ の行列式と逆行列を手計算し，その逆行列を使って解 $\boldsymbol{x}$ を手計算してください。
-    2. `exercise/exc05_08.py` で，`np.linalg.inv` と `np.linalg.solve` のそれぞれで解を求め，1 の結果と比較してください。また，`A @ np.linalg.inv(A)` が単位行列とほぼ等しいことを，`np.allclose` と `np.eye` で確かめてください。
-    3. $\boldsymbol{S} = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ の行列式と階数を手計算で求め，`np.linalg.det` と `np.linalg.matrix_rank` で確かめてください。
-    4. `np.linalg.inv(S)` を実行すると何が起きるかを予想してください。他の処理とは分けて実行し，結果を確かめてください。
-    5. 基礎第5問と同じ単位円周上の 100 点を $\boldsymbol{S}$ で変換し，変換前の円と変換後の点を 1 枚の図に描いて，`outputs/exc05/exc05_08.png` に保存してください。変換後の点がどのような図形の上に並ぶかを確かめ，その図形を式で表してください。
-    6. $\boldsymbol{S}\boldsymbol{x} = (1, 2)^\top$ を満たす $\boldsymbol{x}$ を 3 つ見つけ，NumPy で確かめてください。また，$\boldsymbol{S}\boldsymbol{x} = (1, 0)^\top$ を満たす $\boldsymbol{x}$ が存在するかを，5 の図から答えてください。これらの結果を使って，$\boldsymbol{S}$ が逆行列を持たない理由を説明してください。
+#### 大問2　変換後の点から元の座標を求める
 
-9. 固有値と固有ベクトルを求め，変換の意味を確かめます。$\boldsymbol{B}=\begin{pmatrix}1&2\\2&1\end{pmatrix}$ とします。
+点 $\boldsymbol{x}$ を行列 $\boldsymbol{A}$ で変換すると，$\boldsymbol{b}=(7,5)^\top$ に移りました。
 
-    1. $\det(\boldsymbol{B}-\lambda\boldsymbol{I})=0$ を手計算で解き，2 つの固有値を求めてください。それぞれについて，$(\boldsymbol{B}-\lambda\boldsymbol{I})\boldsymbol{v}=\boldsymbol{0}$ を満たす零ベクトルでない $\boldsymbol{v}$ を 1 つずつ求めてください。
-    2. `exercise/exc05_09.py` で，`np.linalg.eig` による固有値と固有ベクトルを表示し，1 と比較してください。各列について `B @ v` と `lam * v` がほぼ等しいことを確かめてください。
-    3. 手計算で求めた各固有ベクトル $\boldsymbol{v}$ と，変換後の $\boldsymbol{B}\boldsymbol{v}$ を，原点を始点とする矢印として描いてください。固有値ごとに `plt.subplots(1, 2)` の別の subplot を使い，変換前後の矢印を色で区別して凡例を付け，`outputs/exc05/exc05_09.png` に保存してください。描く前に，矢印の向きと長さがどう変わるかを予想し，図と比較してください。
-    4. $-2\boldsymbol{v}$ も同じ固有値に対応する固有ベクトルであることを式と NumPy で確かめてください。また，零ベクトルを固有ベクトルとしない理由を説明してください。
+1. **手計算**　変換前の点 $\boldsymbol{x}$ を，連立一次方程式を立てて求めてください。
+2. **実装**　行列 `A` と変換後の座標を受け取って元の座標を返す関数を書き，この点での結果を表示してください。
+3. **考察**　変換後の点から元の点がただ一つに決まるのはなぜですか。$\det\boldsymbol{A}=8$ であることから，逆行列が存在するかどうかを考えて説明してください。
 
-10. 固有ベクトルを基底として，第9問の $\boldsymbol{B}$ を対角化します。固有値の大きい方に対応するベクトルを $\boldsymbol{v}_1=(1,1)^\top$，小さい方に対応するベクトルを $\boldsymbol{v}_2=(1,-1)^\top$ とします。
+#### 大問3　固有ベクトルを基底にして行列を表す
 
-    1. $\boldsymbol{v}_1$，$\boldsymbol{v}_2$ を列に並べた $\boldsymbol{P}$ と，対応する固有値を同じ順序で並べた対角行列 $\boldsymbol{D}$ を書いてください。$\boldsymbol{P}^{-1}$ を手計算し，$\boldsymbol{P}^{-1}\boldsymbol{B}\boldsymbol{P}=\boldsymbol{D}$ を確かめてください。
-    2. $\boldsymbol{x}=(3,1)^\top$ について，$\boldsymbol{c}=\boldsymbol{P}^{-1}\boldsymbol{x}$，$\boldsymbol{D}\boldsymbol{c}$，$\boldsymbol{P}\boldsymbol{D}\boldsymbol{c}$ を順に手計算してください。最後の結果が $\boldsymbol{B}\boldsymbol{x}$ と一致することを確かめ，各段階の意味を説明してください。
-    3. `exercise/exc05_10.py` で，`np.diag` を使って $\boldsymbol{D}$ を作り，1 と 2 の結果を確かめてください。$\boldsymbol{c}$ は `np.linalg.solve` で求め，`B @ P` と `P @ D`，`B` と `P @ D @ np.linalg.inv(P)` がそれぞれほぼ等しいことも確かめてください。
-    4. $\boldsymbol{P}$ の 2 つの列を交換した場合に，$\boldsymbol{D}$ をどう変えれば同じ $\boldsymbol{B}$ を表せるかを予想し，NumPy で確かめてください。また，$\boldsymbol{P}$ を転置するだけでは逆行列にならないことを計算で確認し，1 で求めた $\boldsymbol{P}^{-1}$ を使って理由を説明してください。
+$\boldsymbol{A}$ の固有ベクトル $\boldsymbol{u},\boldsymbol{w}$ を，この順に列として並べた行列を $\boldsymbol{P}$ とします。
 
-### 発展レベル（5問）
-1. 係数のわずかな違いで解が大きく変わる連立一次方程式を調べます。$\boldsymbol{A} = \begin{pmatrix} 1 & 1 \\ 1 & 1.001 \end{pmatrix}$ とします。
+1. **手計算**　$\boldsymbol{A}\boldsymbol{u}=\lambda\boldsymbol{u}$ を満たす固有値 $\lambda$ を求めてください。
+2. **実装**　`u` と `w` から `P` を作り，$\boldsymbol{P}^{-1}\boldsymbol{A}\boldsymbol{P}$ を表示してください。左上の成分を手計算の $\lambda$ と比べてください。
+3. **考察**　対角成分以外が0になるのはなぜですか。$\boldsymbol{A}$ を掛けたとき，それぞれの固有ベクトルの向きがどうなるかに注目して説明してください。
 
-    1. $\boldsymbol{A}\boldsymbol{x} = \boldsymbol{b}$ の解を，$\boldsymbol{b} = (2, 2.001)^\top$ と $\boldsymbol{b}' = (2, 2.002)^\top$ のそれぞれについて手計算してください。右辺の変化量と解の変化量を比べてください。
-    2. `exercise/exc05_11.py` で，2 つの右辺について `np.linalg.solve` で解を求め，1 の結果と比較してください。
-    3. $\boldsymbol{A}$ の行列式と，$\boldsymbol{A}$ の 2 つの列ベクトルのなす角（度数法）を計算して表示してください。2 つの列がほぼ平行であることと，右辺のわずかな変化で解が大きく変わることの関係を，第4節の「各列は $\boldsymbol{e}_1$，$\boldsymbol{e}_2$ の移り先を表す」という見方を使って説明してください。
-    4. 右辺の変化が解の変化として何倍に拡大されるかの目安を，**条件数 (condition number)** といいます。条件数 $\kappa(\boldsymbol{A})$ を使うと，右辺を $\boldsymbol{b}$ から $\boldsymbol{b} + \Delta\boldsymbol{b}$ に変えたときの解の変化 $\Delta\boldsymbol{x}$ について，次の不等式が成り立ちます。
+### 発展レベル（大問3問）
 
-        $$
-        \frac{\lVert\Delta\boldsymbol{x}\rVert}{\lVert\boldsymbol{x}\rVert} \le \kappa(\boldsymbol{A})\,\frac{\lVert\Delta\boldsymbol{b}\rVert}{\lVert\boldsymbol{b}\rVert}
-        $$
+#### 大問1　射影先を表すベクトルの長さや向きを変える
 
-        `np.linalg.cond` で，この $\boldsymbol{A}$ と基礎第8問の $\boldsymbol{A}$ の条件数を計算してください。また，1 の $\boldsymbol{b}$ と $\boldsymbol{b}'$ について，拡大率 $\dfrac{\lVert\Delta\boldsymbol{x}\rVert/\lVert\boldsymbol{x}\rVert}{\lVert\Delta\boldsymbol{b}\rVert/\lVert\boldsymbol{b}\rVert}$ を計算し，条件数を超えないことを確かめてください。$\boldsymbol{x}$ は $\boldsymbol{b}$ に対する解とします。
-    5. 測定値から右辺 $\boldsymbol{b}$ を作り，$\boldsymbol{A}\boldsymbol{x} = \boldsymbol{b}$ を解いて $\boldsymbol{x}$ を求める場面を考えます。条件数の大きい $\boldsymbol{A}$ を使うと，どのような困難が生じるかを考察してください。
+零ベクトルでない $\boldsymbol{z}$ への射影行列を $\boldsymbol{Q}(\boldsymbol{z})$ とします。
 
-2. 回転行列 $\boldsymbol{R}(\theta)$ の性質を，式と数値計算の両方で確かめます。三角関数の加法定理 $\cos(\alpha+\beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$，$\sin(\alpha+\beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$ を使ってかまいません。
+1. **手計算**　0でない実数 $a$ に対して，$\boldsymbol{Q}(a\boldsymbol{u})-\boldsymbol{Q}(\boldsymbol{u})$ を射影行列の定義から求めてください。
+2. **実装**　射影行列を返す関数 `projector(z)` を書き，$a=-3$ のときの行列の差を表示してください。
+3. **考察**　$a$ が負のときも射影先の直線が変わらないのはなぜですか。ベクトルの向きと，そのベクトルが表す直線の関係から説明してください。
 
-    1. $\boldsymbol{R}(\alpha)\boldsymbol{R}(\beta) = \boldsymbol{R}(\alpha+\beta)$ を手計算で示し，この式が表す変換の意味を説明してください。
-    2. $\boldsymbol{R}(\theta)^\top\boldsymbol{R}(\theta) = \boldsymbol{I}$ と $\det\boldsymbol{R}(\theta) = 1$ を手計算で示してください。この結果を使って，$\boldsymbol{R}(\theta)$ の逆行列を $\boldsymbol{R}(-\theta)$ と $\boldsymbol{R}(\theta)^\top$ の 2 通りで表し，逆行列が表す変換の意味を説明してください。
-    3. `exercise/exc05_12.py` で，角度 $\theta$（ラジアン）を受け取って $\boldsymbol{R}(\theta)$ を返す関数 `rotation(theta)` を定義してください。`np.linspace(0, 2 * np.pi, 13)` の各 $\theta$ と $\beta = \pi/5$ について，1 と 2 の関係がすべて成り立つことを `np.allclose` と `np.isclose` で確かめてください。
-    4. $\boldsymbol{a} = (3, 1)^\top$，$\boldsymbol{b} = (-1, 2)^\top$ を $\boldsymbol{R}(\pi/7)$ で回転し，回転の前後でノルムと内積が変わらないことを確かめてください。$\boldsymbol{R}^\top\boldsymbol{R} = \boldsymbol{I}$ と $(\boldsymbol{R}\boldsymbol{a})^\top = \boldsymbol{a}^\top\boldsymbol{R}^\top$ を使って，その理由を式で説明してください。
+#### 大問2　異なる点が同じ点に移る変換を調べる
 
-3. 第5節の射影を，2 つのベクトルの線形結合全体がつくる平面への射影に広げます。この考え方は，第16回の最小二乗法で使います。3 次元のベクトル $\boldsymbol{a}_1 = (1, 0, 1)^\top$，$\boldsymbol{a}_2 = (0, 1, 1)^\top$，$\boldsymbol{y} = (2, 3, 8)^\top$ とし，$\boldsymbol{a}_1$，$\boldsymbol{a}_2$ を列として並べた $3\times2$ 行列を $\boldsymbol{A}$ とします。$\boldsymbol{a}_1$ と $\boldsymbol{a}_2$ の線形結合 $c_1\boldsymbol{a}_1 + c_2\boldsymbol{a}_2$ は，$\boldsymbol{c} = (c_1, c_2)^\top$ を使って $\boldsymbol{A}\boldsymbol{c}$ と書けます。
+この大問では $\boldsymbol{B}=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ を使います。
+$\boldsymbol{x}=(1,2)^\top$ と $\boldsymbol{y}=(3,t)^\top$ をそれぞれ $\boldsymbol{B}$ で変換します。
 
-    1. 残差 $\boldsymbol{r} = \boldsymbol{y} - \boldsymbol{A}\boldsymbol{c}$ が $\boldsymbol{a}_1$ と $\boldsymbol{a}_2$ の両方と直交するという条件が，$\boldsymbol{A}^\top\boldsymbol{r} = \boldsymbol{0}$ と書けることを説明してください。この条件を変形して，$\boldsymbol{A}^\top\boldsymbol{A}\boldsymbol{c} = \boldsymbol{A}^\top\boldsymbol{y}$ を導いてください。
-    2. $\boldsymbol{A}^\top\boldsymbol{A}$ と $\boldsymbol{A}^\top\boldsymbol{y}$ を手計算し，$\boldsymbol{c}$，射影 $\boldsymbol{A}\boldsymbol{c}$，残差 $\boldsymbol{r}$ を求めてください。
-    3. `exercise/exc05_13.py` で，$\boldsymbol{A}$ を作り，`np.linalg.solve` で $\boldsymbol{c}$ を求めてください。`np.column_stack([a1, a2])` は，1 次元配列 `a1`，`a2` を列として並べた 2 次元配列を返します。射影と残差を表示し，`A.T @ r` が零ベクトルとほぼ等しいことを確かめてください。
-    4. $c_1$，$c_2$ を，3 で求めた値を中心に $\pm0.5$ の範囲で 0.1 刻みに動かした $11\times11$ 通りの組 $\boldsymbol{c}'$ について，距離 $\lVert\boldsymbol{y} - \boldsymbol{A}\boldsymbol{c}'\rVert$ を計算してください。距離が最小となる組が，3 の $\boldsymbol{c}$ と一致することを確かめてください。
-    5. 任意の $\boldsymbol{c}'$ について $\boldsymbol{y} - \boldsymbol{A}\boldsymbol{c}' = \boldsymbol{r} + \boldsymbol{A}(\boldsymbol{c} - \boldsymbol{c}')$ と書けることを使い，射影が平面上で $\boldsymbol{y}$ に最も近い点である理由を，残差の直交性と三平方の定理から説明してください。
+1. **手計算**　$\boldsymbol{B}\boldsymbol{x}=\boldsymbol{B}\boldsymbol{y}$ となる $t$ を求めてください。
+2. **実装**　$-2$ から $3$ までの整数を一つずつ $t$ に代入し，変換後の二つの点が一致する $t$ だけを表示してください。比較には `np.allclose` を使えます。
+3. **考察**　変換後の点が分かっても，元の点を特定できないのはなぜですか。$\boldsymbol{B}$ の2本の列の関係から説明してください。
 
-4. 連立一次方程式を解くときに `np.linalg.solve` を使う理由を，精度と計算時間の両面から確かめます。
+#### 大問3　変換を繰り返すとどの方向に近づくか
 
-    1. $n\times n$ の **ヒルベルト行列 (Hilbert matrix)** $\boldsymbol{H}$ は，$i$ 行 $j$ 列の成分が $1/(i+j-1)$（$i, j = 1, \ldots, n$）の行列です。`exercise/exc05_14.py` で，`i = np.arange(1, n + 1)` と第3回のブロードキャストを使い，$n = 10$ のヒルベルト行列を `for` 文を使わずに作ってください。また，`b = H @ np.ones(n)` とします。このとき，$\boldsymbol{H}\boldsymbol{x} = \boldsymbol{b}$ の真の解は，すべての成分が 1 のベクトルです。
-    2. `np.linalg.solve(H, b)` と `np.linalg.inv(H) @ b` の 2 通りで解を求め，それぞれについて，残差のノルム `np.linalg.norm(H @ x - b)` と，真の解との差のノルムを表示してください。どちらの方法の残差が小さくなるかを，実行前に予想してください。
-    3. $n = 6, 8, 10, 12$ のそれぞれについて，`np.linalg.cond(H)` と 2 の 4 つの値を 1 行にまとめて表示してください。$n$ が大きくなると，2 つの方法の残差と真の解との差がそれぞれどう変わるかを説明してください。また，残差が小さくても真の解との差が大きくなる場合がある理由を，発展第1問の条件数の不等式を使って考察してください。
-    4. 計算時間を比べます。`rng = np.random.default_rng(0)`，`A = rng.normal(size=(1000, 1000))`，`b = rng.normal(size=1000)` として，成分が乱数の行列とベクトルを作ってください（乱数の生成は第6回で扱います）。`import time` を書き，`time.perf_counter()` を使って，2 つの方法の計算時間をそれぞれ 5 回ずつ測り，平均を表示してください。
-    5. 2〜4 の結果をもとに，連立一次方程式を解くときに `np.linalg.solve` を優先すべき理由を説明してください。
+$\boldsymbol{u}+\boldsymbol{w}$ に $\boldsymbol{A}$ を3回掛けた結果を $a\boldsymbol{u}+b\boldsymbol{w}$ と書きます。
+$\boldsymbol{u}$ と $\boldsymbol{w}$ は $\boldsymbol{A}$ の固有ベクトルです。
 
-5. $\lvert\det\boldsymbol{A}\rvert$ が面積の倍率であることを，円を変換して確かめます。$\boldsymbol{A} = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$，$\boldsymbol{B} = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ とします。
-
-    1. 単位円（面積 $\pi$）を $\boldsymbol{A}$ で変換した図形の面積を，行列式を使って手計算してください。
-    2. `exercise/exc05_15.py` で，`t = np.linspace(0, 2 * np.pi, 1000)` に対する単位円周上の 1000 点を $\boldsymbol{A}$ で変換し，変換前後の図形を 1 枚の図に描いて，`outputs/exc05/exc05_15.png` に保存してください。
-    3. 頂点 $(x_0, y_0), \ldots, (x_{N-1}, y_{N-1})$ を順に結んだ多角形の面積は，次の **靴ひも公式 (shoelace formula)** で計算できます。ここで，$(x_N, y_N) = (x_0, y_0)$ とします。
-
-        $$
-        S = \frac{1}{2}\sum_{k=0}^{N-1}(x_ky_{k+1} - x_{k+1}y_k)
-        $$
-
-        $S$ は，頂点を反時計回りにたどると正，時計回りにたどると負になる符号付きの面積です。`np.roll(x, -1)` が `x` の要素を 1 つずつ前にずらした配列 `[x[1], x[2], ..., x[N-1], x[0]]` を返すことを使って，形 `(N, 2)` の頂点の配列から $S$ を返す関数を定義してください。
-    4. 2 の変換前の 1000 点が作る多角形と，変換後の 1000 点が作る多角形の面積を計算し，その比を表示してください。比が $\lvert\det\boldsymbol{A}\rvert$ とほぼ一致することを確かめてください。また，変換前の多角形の面積が $\pi$ よりわずかに小さくなる理由を説明してください。
-    5. $\boldsymbol{B}$ についても同じ計算を行い，符号付きの面積の比が $\det\boldsymbol{B}$ とほぼ一致することを確かめてください。$\det\boldsymbol{B}<0$ のとき，変換後の多角形の頂点をたどる向きがどう変わるかを説明してください。
+1. **手計算**　二つの固有値を使って，変換後の係数の比 $a/b$ を求めてください。
+2. **実装**　`u + w` に行列 `A` を3回掛けてください。結果を `u` と `w` の線形結合で表す係数を連立一次方程式で求め，$a/b$ を表示してください。
+3. **考察**　さらに同じ変換を繰り返すと，ベクトルの向きは $\boldsymbol{u}$ と $\boldsymbol{w}$ のどちらに近づきますか。係数の比がどう変化するかを根拠に説明してください。
 
 ## 詰まったときに見る資料
 - [`../textbook/markdown/ch06a-basics-of-linear-algebra.md`](../textbook/markdown/ch06a-basics-of-linear-algebra.md)
