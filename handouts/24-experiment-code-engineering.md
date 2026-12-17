@@ -518,7 +518,7 @@ draft PR は，作業の途中であることを明示したまま確認を依�
 
 ```bash
 git switch -c session24-pr-practice
-git add exercise/exc24_01.py
+git add exercise/exec24_01.py
 git commit -m "第24回: 設定ファイルの読み込みと検査"
 git push -u origin session24-pr-practice
 ```
@@ -574,10 +574,10 @@ PR の練習が終わった後は，[PR練習後の手順](README.md#pr練習後
 作業場所・保存先・説明の残し方は [共通手順](README.md#作業場所と保存先) に従ってください。
 演習ファイルは，自分の作業リポジトリ（ `~/workspace/signal-ml-work` ）直下の `exercise/` 以下に置いてください。
 以下の相対パスは，自分の作業リポジトリを基準とします。
-ファイル名は `exc授業回2桁_問題番号2桁.py` の形式に統一してください。第24回の第1問であれば，`exercise/exc24_01.py` とします。
-設定ファイル，文章で答える問題，test は，問題文で指定した名前（`exercise/exc24_config.json`，`exercise/exc24_06.md`，`exercise/test_exc24_05.py` など）で保存してください。
+ファイル名は `exec授業回2桁_問題番号2桁.py` の形式に統一してください。第24回の第1問であれば，`exercise/exec24_01.py` とします。
+設定ファイル，文章で答える問題，test は，問題文で指定した名前（`exercise/exec24_config.json`，`exercise/exec24_06.md`，`exercise/test_exec24_05.py` など）で保存してください。
 各ファイルの先頭には，解説の冒頭にある `import` 文のうち，そのファイルで使うものを書いてください。
-ログ，設定，損失の記録などの実行結果は，`outputs/exc24/` 以下に保存してください。
+ログ，設定，損失の記録などの実行結果は，`outputs/exec24/` 以下に保存してください。
 コマンドは，作業リポジトリのルートで，作業リポジトリ内の `.venv` を有効にして実行してください。
 
 この回の演習は，第6問で draft PR にまとめるため，PR 練習用のブランチ `session24-pr-practice` で行います。
@@ -600,7 +600,7 @@ git branch --show-current
 ### 基礎レベル（6問）
 1. 実験の条件を設定ファイルにまとめ，読み込むときに内容を検査します。
 
-    1. `exercise/exc24_config.json` を作成し，次の内容を書いてください。
+    1. `exercise/exec24_config.json` を作成し，次の内容を書いてください。
 
         ```json
         {
@@ -611,7 +611,7 @@ git branch --show-current
         }
         ```
 
-    2. `exercise/exc24_01.py` に，設定ファイルのパスを受け取り，読み込んだ辞書を返す関数 `load_config(path)` を定義してください。次の条件のどれかを満たさない場合は，どの項目がどう不正かが分かるメッセージを付けて `ValueError` を送出してください。
+    2. `exercise/exec24_01.py` に，設定ファイルのパスを受け取り，読み込んだ辞書を返す関数 `load_config(path)` を定義してください。次の条件のどれかを満たさない場合は，どの項目がどう不正かが分かるメッセージを付けて `ValueError` を送出してください。
 
         - `lr`，`epochs`，`name`，`seed` の 4 項目がすべてある
         - `lr` は正の数（`int` または `float`）である
@@ -619,28 +619,28 @@ git branch --show-current
         - `name` は文字列（`str`）である
         - `seed` は整数（`int`）である
 
-    3. `if __name__ == "__main__":` の中で，1 のファイルを `load_config` で読み込み，各項目の値と型を表示してください。この `if` 文の中の最初の行には，`print("exc24_01.py を実行しました")` を書いてください（第2問で使います）。
-    4. 1 の内容から `seed` を除いた設定ファイル `outputs/exc24/exc24_01_no_seed.json` と，`epochs` を `3.0` にした設定ファイル `outputs/exc24/exc24_01_float_epochs.json` を作ってください。それぞれを `load_config` に渡したときに表示されるメッセージを予想してください。`try` 文で `ValueError` を捕まえてメッセージを表示し，予想と比べてください。
-    5. `exc24_01_float_epochs.json` を `json.load` で直接読み込んだときの `epochs` の型を確かめてください。検査をせずにこの値を学習の `range(config["epochs"])` に使った場合に起きるエラーも確かめ，読み込む時点で型を検査する理由を説明してください。
+    3. `if __name__ == "__main__":` の中で，1 のファイルを `load_config` で読み込み，各項目の値と型を表示してください。この `if` 文の中の最初の行には，`print("exec24_01.py を実行しました")` を書いてください（第2問で使います）。
+    4. 1 の内容から `seed` を除いた設定ファイル `outputs/exec24/exec24_01_no_seed.json` と，`epochs` を `3.0` にした設定ファイル `outputs/exec24/exec24_01_float_epochs.json` を作ってください。それぞれを `load_config` に渡したときに表示されるメッセージを予想してください。`try` 文で `ValueError` を捕まえてメッセージを表示し，予想と比べてください。
+    5. `exec24_01_float_epochs.json` を `json.load` で直接読み込んだときの `epochs` の型を確かめてください。検査をせずにこの値を学習の `range(config["epochs"])` に使った場合に起きるエラーも確かめ，読み込む時点で型を検査する理由を説明してください。
 
 2. 設定ファイルのパスと保存先をコマンドライン引数で受け取り，実行の記録をログに残すスクリプトを作ります。
 
-    1. `exercise/exc24_02.py` に，`argparse` を使って `--config`（設定ファイルのパス）と `--out`（保存先ディレクトリ）を受け取る関数 `parse_args(argv=None)` を定義してください。どちらも省略できない引数とし，`help` に説明を書いてください。`python exercise/exc24_02.py --help` を実行し，2 つの引数の説明が表示されることを確認してください。
+    1. `exercise/exec24_02.py` に，`argparse` を使って `--config`（設定ファイルのパス）と `--out`（保存先ディレクトリ）を受け取る関数 `parse_args(argv=None)` を定義してください。どちらも省略できない引数とし，`help` に説明を書いてください。`python exercise/exec24_02.py --help` を実行し，2 つの引数の説明が表示されることを確認してください。
     2. ログを画面とファイルの両方に出力するように設定する関数 `setup_logging(log_path)` を定義してください。
-    3. 関数 `main(argv=None)` を定義し，次の処理を順に行ってください。第1問の `load_config` は，`from exc24_01 import load_config` で読み込んで使ってください。
+    3. 関数 `main(argv=None)` を定義し，次の処理を順に行ってください。第1問の `load_config` は，`from exec24_01 import load_config` で読み込んで使ってください。
 
         - 設定ファイルを `load_config` で読み込む
         - 保存先ディレクトリを作成し，`setup_logging` でログの保存先を `保存先/run.log` にする
         - 保存先のパスと，設定の 4 項目を `lr=0.001` のような `項目名=値` の形で，1 行ずつログに出力する
         - 読み込んだ設定を `保存先/config_used.json` に保存する
 
-    4. 引数を付けずに `python exercise/exc24_02.py` を実行したときの表示を予想してください。実行して確かめてください。
-    5. 同じ設定ファイル `exercise/exc24_config.json` を使い，`--out outputs/exc24/run_a` と `--out outputs/exc24/run_b` の 2 通りで実行してください。2 つの `run.log` と 2 つの `config_used.json` で，何が同じで何が異なるかを予想してから確かめてください。
-    6. 実行したときに，第1問で書いた `exc24_01.py を実行しました` が表示されないことを確認し，その理由を説明してください。また，`lr` と `epochs` を設定ファイルに，保存先をコマンドライン引数に置いた理由を，5 の比較に基づいて説明してください。
+    4. 引数を付けずに `python exercise/exec24_02.py` を実行したときの表示を予想してください。実行して確かめてください。
+    5. 同じ設定ファイル `exercise/exec24_config.json` を使い，`--out outputs/exec24/run_a` と `--out outputs/exec24/run_b` の 2 通りで実行してください。2 つの `run.log` と 2 つの `config_used.json` で，何が同じで何が異なるかを予想してから確かめてください。
+    6. 実行したときに，第1問で書いた `exec24_01.py を実行しました` が表示されないことを確認し，その理由を説明してください。また，`lr` と `epochs` を設定ファイルに，保存先をコマンドライン引数に置いた理由を，5 の比較に基づいて説明してください。
 
 3. 学習の結果が乱数によってどう変わるかを確かめ，乱数シードで同じ結果を再現できるようにします。データは第15回の基礎第3問と同じ直線のデータとし，`rng = np.random.default_rng(0)`，`x = rng.uniform(0, 1, size=40)`，`y = 2 * x + 1 + rng.normal(0, 0.1, size=40)` で作った 40 点すべてを学習に使います。
 
-    1. `exercise/exc24_03.py` に，学習率 `lr`，エポック数 `epochs`，乱数シード `seed` を受け取り，エポックごとの平均損失のリストを返す関数 `train(lr, epochs, seed)` を定義してください。モデルは `nn.Linear(1, 1)`，損失関数は `nn.MSELoss()`，optimizer は `torch.optim.SGD` とします。`DataLoader` で大きさ 8 のミニバッチに分け，`shuffle=True` でエポックごとに順番を並べ替えてください。モデルを作る直前に `torch.manual_seed(seed)` を呼び，`DataLoader` には `generator=torch.Generator().manual_seed(seed)` を渡してください。エポックごとの平均損失は，`logger.info` で `epoch=1 loss=...` の形のログにも出力してください。
+    1. `exercise/exec24_03.py` に，学習率 `lr`，エポック数 `epochs`，乱数シード `seed` を受け取り，エポックごとの平均損失のリストを返す関数 `train(lr, epochs, seed)` を定義してください。モデルは `nn.Linear(1, 1)`，損失関数は `nn.MSELoss()`，optimizer は `torch.optim.SGD` とします。`DataLoader` で大きさ 8 のミニバッチに分け，`shuffle=True` でエポックごとに順番を並べ替えてください。モデルを作る直前に `torch.manual_seed(seed)` を呼び，`DataLoader` には `generator=torch.Generator().manual_seed(seed)` を渡してください。エポックごとの平均損失は，`logger.info` で `epoch=1 loss=...` の形のログにも出力してください。
     2. `train(0.1, 5, 0)` を 2 回実行した結果と，`train(0.1, 5, 1)` の結果を表示してください。同じ seed の 2 回の結果が一致するか，seed を変えた結果と一致するかを予想してから，`==` で確かめてください。
     3. 次の (a)，(b) のように一時的に変更したそれぞれの場合に，`train(0.1, 5, 0)` を 2 回実行した結果が一致するかを予想してください。実行して確かめた後，元に戻してください。
 
@@ -652,38 +652,38 @@ git branch --show-current
 
 4. 第2問のコマンドライン引数とログ，第3問の学習を組み合わせ，設定ファイルの条件で学習して結果を保存するスクリプトを作ります。
 
-    1. `exercise/exc24_04.py` を作成し，第2問の `main` の処理に，次の処理を加えてください。第1問の `load_config`，第2問の `setup_logging`，第3問の `train` は `import` して使ってください。
+    1. `exercise/exec24_04.py` を作成し，第2問の `main` の処理に，次の処理を加えてください。第1問の `load_config`，第2問の `setup_logging`，第3問の `train` は `import` して使ってください。
 
         - 省略できる引数 `--seed`（整数）を加え，指定された場合は設定ファイルの `seed` の代わりに使う
         - 設定の `lr`，`epochs`，`seed` で `train` を実行する
         - 実際に使った設定（`--seed` で置き換えた後の値）を `保存先/config_used.json` に，エポックごとの平均損失のリストを `保存先/history.json` に保存する
 
-    2. `python exercise/exc24_04.py --config exercise/exc24_config.json --out outputs/exc24/run_seed0` を実行してください。`run.log` に `lr=0.001`，`epochs=3`，`name=session24-demo`，`seed=0` と，3 エポック分の損失が記録されていることを確認してください。
-    3. 2 と同じコマンドを `--out outputs/exc24/run_seed0_again` に変えて実行し，さらに `--seed 1 --out outputs/exc24/run_seed1` として実行してください。3 つの `history.json` のうち，どれとどれが一致するかを予想してから確かめてください。
-    4. `run_seed0` の損失がほとんど減らない理由を，設定の値から説明してください。次に，`lr` を `0.1`，`epochs` を `20`，`name` を `session24-lr01` とした設定ファイル `exercise/exc24_04_lr01.json` を作り，`--out outputs/exc24/run_lr01` として実行して，損失が減ることを確かめてください。コードを変更せずに学習の条件を変えられたことを確認してください。
+    2. `python exercise/exec24_04.py --config exercise/exec24_config.json --out outputs/exec24/run_seed0` を実行してください。`run.log` に `lr=0.001`，`epochs=3`，`name=session24-demo`，`seed=0` と，3 エポック分の損失が記録されていることを確認してください。
+    3. 2 と同じコマンドを `--out outputs/exec24/run_seed0_again` に変えて実行し，さらに `--seed 1 --out outputs/exec24/run_seed1` として実行してください。3 つの `history.json` のうち，どれとどれが一致するかを予想してから確かめてください。
+    4. `run_seed0` の損失がほとんど減らない理由を，設定の値から説明してください。次に，`lr` を `0.1`，`epochs` を `20`，`name` を `session24-lr01` とした設定ファイル `exercise/exec24_04_lr01.json` を作り，`--out outputs/exec24/run_lr01` として実行して，損失が減ることを確かめてください。コードを変更せずに学習の条件を変えられたことを確認してください。
     5. `config_used.json` に，設定ファイルの内容ではなく実際に使った値を保存する理由を，`run_seed1` を例に説明してください。
 
 5. 第1問と第4問の動作を自動で確かめる test を書き，変更しても壊れていないことをすぐに確認できるようにします。
 
-    1. `exercise/test_exc24_05.py` に，`unittest` を使って次の 3 つの test を書いてください。test の中で作るファイルは，`tempfile.TemporaryDirectory()` で作った一時ディレクトリに置いてください。
+    1. `exercise/test_exec24_05.py` に，`unittest` を使って次の 3 つの test を書いてください。test の中で作るファイルは，`tempfile.TemporaryDirectory()` で作った一時ディレクトリに置いてください。
 
-        - `exercise/exc24_config.json` を `load_config` で読み込むと，`lr` が `0.001`，`epochs` が `3` になる
+        - `exercise/exec24_config.json` を `load_config` で読み込むと，`lr` が `0.001`，`epochs` が `3` になる
         - `seed` のない設定ファイルを `load_config` に渡すと，`ValueError` が送出される
-        - `subprocess.run` で `exc24_04.py` を実行すると終了コードが `0` になり，保存先に `run.log`，`config_used.json`，`history.json` が作られ，`run.log` に `lr=0.001` が含まれ，`history.json` の要素数が `epochs` と同じ `3` になる
+        - `subprocess.run` で `exec24_04.py` を実行すると終了コードが `0` になり，保存先に `run.log`，`config_used.json`，`history.json` が作られ，`run.log` に `lr=0.001` が含まれ，`history.json` の要素数が `epochs` と同じ `3` になる
 
     2. 作業リポジトリのルートで次のコマンドを実行し，3 つの test がすべて `ok` になることを確認してください。実行したコマンドと結果の要約（`Ran 3 tests` と `OK`）を，test ファイルの先頭にコメントとして書いてください。
 
         ```bash
-        python -m unittest discover -s exercise -p "test_exc24*.py" -v
+        python -m unittest discover -s exercise -p "test_exec24*.py" -v
         ```
 
-    3. `exc24_04.py` で `history.json` に保存するリストを，一時的に `history[:-1]`（最後のエポックの損失を除いたリスト）に変えると，どの test がどのような表示で失敗するかを予想してください。実行して確かめ，元に戻してください。
-    4. 3 の表示から，失敗の原因をどこまで特定できるかを説明してください。また，今後 `exc24_04.py` を変更するときに，この test があると何が楽になるかを説明してください。
+    3. `exec24_04.py` で `history.json` に保存するリストを，一時的に `history[:-1]`（最後のエポックの損失を除いたリスト）に変えると，どの test がどのような表示で失敗するかを予想してください。実行して確かめ，元に戻してください。
+    4. 3 の表示から，失敗の原因をどこまで特定できるかを説明してください。また，今後 `exec24_04.py` を変更するときに，この test があると何が楽になるかを説明してください。
 
 6. 第1〜5問の変更を commit して push し，draft PR にまとめます。
 
-    1. `exercise/exc24_06.md` を作成し，`## 変更目的`，`## 追加した test`，`## 確認方法`，`## review で見てほしい点` の 4 つの見出しを書いてください。`## 確認方法` には，第4問と第5問で実行したコマンドとその結果を書いてください。
-    2. `git status` で変更されたファイルを確認してから，`git add exercise/exc24_* exercise/test_exc24_05.py outputs/exc24` で第1〜6問のファイルと実行結果を選んでください。`git diff --cached --stat` で，`__pycache__` などの意図しないファイルが含まれていないことを確認してから commit してください。
+    1. `exercise/exec24_06.md` を作成し，`## 変更目的`，`## 追加した test`，`## 確認方法`，`## review で見てほしい点` の 4 つの見出しを書いてください。`## 確認方法` には，第4問と第5問で実行したコマンドとその結果を書いてください。
+    2. `git status` で変更されたファイルを確認してから，`git add exercise/exec24_* exercise/test_exec24_05.py outputs/exec24` で第1〜6問のファイルと実行結果を選んでください。`git diff --cached --stat` で，`__pycache__` などの意図しないファイルが含まれていないことを確認してから commit してください。
     3. `git push -u origin session24-pr-practice` で push してください。
     4. GitHub で，compare を `session24-pr-practice`，base を自分の作業リポジトリの `main` とする draft PR を作成してください。PR の本文には `## 変更点`，`## 確認方法`，`## 未確認事項` の見出しを書き，`## 未確認事項` には，確かめていないことを 1 つ以上書いてください。
     5. PR の **Files changed** に表示されるファイルを予想してから確認してください。表示されたファイルと `main` の関係を説明してください。
@@ -694,15 +694,15 @@ git branch --show-current
 ### 発展レベル（4問）
 1. 設定ファイルが見つからない場合や JSON として読めない場合に，原因の分かる 1 行のメッセージを表示して終了するようにします。
 
-    1. `python exercise/exc24_04.py --config exercise/not_found.json --out outputs/exc24/run_missing` を実行したときの表示と，`outputs/exc24/run_missing` が作られるかを予想してから，実行して確かめてください。
-    2. `exc24_04.py` を基に `exercise/exc24_07.py` を作り，設定ファイルが存在しない場合（`FileNotFoundError`），JSON として読めない場合（`json.JSONDecodeError`），`load_config` の検査で誤りが見つかった場合（`ValueError`）に，traceback ではなく，設定ファイルのパスと原因を含む 1 行のメッセージを表示して終了するようにしてください。終了には `sys.exit(メッセージ)` を使ってください。`sys.exit` に文字列を渡すと，その文字列を標準エラー出力に表示し，終了コード `1` で終了します。
+    1. `python exercise/exec24_04.py --config exercise/not_found.json --out outputs/exec24/run_missing` を実行したときの表示と，`outputs/exec24/run_missing` が作られるかを予想してから，実行して確かめてください。
+    2. `exec24_04.py` を基に `exercise/exec24_07.py` を作り，設定ファイルが存在しない場合（`FileNotFoundError`），JSON として読めない場合（`json.JSONDecodeError`），`load_config` の検査で誤りが見つかった場合（`ValueError`）に，traceback ではなく，設定ファイルのパスと原因を含む 1 行のメッセージを表示して終了するようにしてください。終了には `sys.exit(メッセージ)` を使ってください。`sys.exit` に文字列を渡すと，その文字列を標準エラー出力に表示し，終了コード `1` で終了します。
     3. 存在しないパス，最後の項目の後にカンマがある JSON，`seed` のない JSON の 3 通りで実行し，それぞれのメッセージと終了コード（実行の直後に `echo $?` で表示できます）を確認してください。
     4. `except json.JSONDecodeError` を `except ValueError` より後に書いた場合に，最後の項目の後にカンマがある JSON でどのメッセージが表示されるかを予想し，確かめてください。`issubclass(json.JSONDecodeError, ValueError)` の結果と結びつけて，理由を説明してください。
-    5. `exercise/test_exc24_07.py` に，存在しない設定ファイルを渡すと終了コードが `0` 以外になり，標準エラー出力に設定ファイルのパスが含まれ，`Traceback` が含まれないことを確かめる test を書いてください。第5問と同じコマンドで実行し，すべての test が成功することを確認してください。
+    5. `exercise/test_exec24_07.py` に，存在しない設定ファイルを渡すと終了コードが `0` 以外になり，標準エラー出力に設定ファイルのパスが含まれ，`Traceback` が含まれないことを確かめる test を書いてください。第5問と同じコマンドで実行し，すべての test が成功することを確認してください。
 
 2. 別の人が `run_seed0` と同じ結果を再現するために必要な情報を整理します。
 
-    1. `exercise/exc24_08.md` に `## 記録されている情報` と `## まだ記録されていない情報` の 2 つの見出しを作り，次の 7 項目を分類してください。記録されている項目には，記録しているファイルの名前を書いてください。記録されていない項目には，その情報がないと再現できなくなる具体的な状況を書いてください。
+    1. `exercise/exec24_08.md` に `## 記録されている情報` と `## まだ記録されていない情報` の 2 つの見出しを作り，次の 7 項目を分類してください。記録されている項目には，記録しているファイルの名前を書いてください。記録されていない項目には，その情報がないと再現できなくなる具体的な状況を書いてください。
 
         - 実行したコマンド
         - 設定の値
@@ -716,17 +716,17 @@ git branch --show-current
 
 3. 第5問の test では見つけられない不具合があることを確かめ，それを見つける test を加えます。
 
-    1. `exc24_04.py` で `train` に渡す学習率を，一時的に設定の `lr` ではなく `0.1` に変えてください。この状態で第5問の test を実行した結果を予想し，確かめてください。
-    2. `exercise/test_exc24_09.py` に，`exc24_04.py` を `subprocess.run` で実行して保存された `history.json` が，同じ設定で `train` を直接呼び出した結果と一致することを確かめる test を書いてください。1 の変更をしたまま実行し，この test が失敗することを確認してください。
-    3. 1 の変更を元に戻し，`python -m unittest discover -s exercise -p "test_exc24*.py" -v` ですべての test が成功することを確認してください。
+    1. `exec24_04.py` で `train` に渡す学習率を，一時的に設定の `lr` ではなく `0.1` に変えてください。この状態で第5問の test を実行した結果を予想し，確かめてください。
+    2. `exercise/test_exec24_09.py` に，`exec24_04.py` を `subprocess.run` で実行して保存された `history.json` が，同じ設定で `train` を直接呼び出した結果と一致することを確かめる test を書いてください。1 の変更をしたまま実行し，この test が失敗することを確認してください。
+    3. 1 の変更を元に戻し，`python -m unittest discover -s exercise -p "test_exec24*.py" -v` ですべての test が成功することを確認してください。
     4. 第5問の test が 1 の不具合を見つけられなかった理由を，第5問の test が確かめている内容に基づいて説明してください。
-    5. `exercise/exc24_06.md` に `## 残っているリスク` を追加し，ここまでの test でもまだ見つけられない不具合を 2 つ書いてください。また，PR の本文の `## 未確認事項` に，追加した test が防ぐ regression と防げない regression を 3 行以内で書いてください。
+    5. `exercise/exec24_06.md` に `## 残っているリスク` を追加し，ここまでの test でもまだ見つけられない不具合を 2 つ書いてください。また，PR の本文の `## 未確認事項` に，追加した test が防ぐ regression と防げない regression を 3 行以内で書いてください。
 
 4. 第6問の draft PR を review の観点から読み直し，指摘と修正を PR の上で行います。
 
     1. PR の **Files changed** で diff を読み，解説の code review の観点の表から 2 つ以上の観点を選んで，該当する行に review comment を 2 件以上書いてください。各 comment には，問題点，その理由，修正案を書いてください。
     2. そのうち 1 件を修正する commit を同じブランチに push し，その comment に修正の内容を返信してください。PR の **Commits** に修正の commit が追加されたことを確認してください。
-    3. `exercise/exc24_06.md` に `## review で見つけた点と対応` を追加し，修正した点と修正しなかった点を，それぞれ理由とともに書いてください。
+    3. `exercise/exec24_06.md` に `## review で見つけた点と対応` を追加し，修正した点と修正しなかった点を，それぞれ理由とともに書いてください。
 
 ## 詰まったときに見る資料
 - [PR練習後に通常作業へ戻る](README.md#pr練習後に通常作業へ戻る)

@@ -18,7 +18,7 @@ import torch
 from torch import nn
 from pathlib import Path
 
-figure_dir = Path("outputs/exc25")
+figure_dir = Path("outputs/exec25")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
@@ -34,13 +34,13 @@ figure_dir.mkdir(parents=True, exist_ok=True)
 
 | 回 | 主な作業 | 主な保存物 |
 | --- | --- | --- |
-| 第25回 | 問題設定，評価指標の実装，最小実装と動作確認 | 問題設定（`exercise/exc25_01.md`），最小実装の script，実行記録（`exercise/exc25_06.md`） |
-| 第26回 | 条件を変えた比較実験と失敗分析 | 結果の CSV と図，比較記録（`exercise/exc26_03.md`） |
-| 第27回 | 実装の整理，再実行手順の記録，共有する資産の選択 | 整理した script，再実行手順（`exercise/exc27_04.md`） |
-| 第28回 | 技術デモと code walkthrough | デモの説明メモ（`exercise/exc28_01.md`） |
+| 第25回 | 問題設定，評価指標の実装，最小実装と動作確認 | 問題設定（`exercise/exec25_01.md`），最小実装の script，実行記録（`exercise/exec25_06.md`） |
+| 第26回 | 条件を変えた比較実験と失敗分析 | 結果の CSV と図，比較記録（`exercise/exec26_03.md`） |
+| 第27回 | 実装の整理，再実行手順の記録，共有する資産の選択 | 整理した script，再実行手順（`exercise/exec27_04.md`） |
+| 第28回 | 技術デモと code walkthrough | デモの説明メモ（`exercise/exec28_01.md`） |
 
 選択テーマの実装は，候補 handout が指定するファイル（例：`advanced_image_segmentation_demo.py`）に書く。
-テーマによらない練習は，各回の `exercise/excXX_YY.py` で行う。
+テーマによらない練習は，各回の `exercise/execXX_YY.py` で行う。
 
 #### 実行記録
 
@@ -340,10 +340,10 @@ trace に使った入力とは batch size の異なる入力で一致を確か�
 作業場所・保存先・説明の残し方は [共通手順](README.md#作業場所と保存先) に従ってください。
 演習ファイルは，自分の作業リポジトリ（ `~/workspace/signal-ml-work` ）直下の `exercise/` 以下に置いてください。
 以下の相対パスは，自分の作業リポジトリを基準とします。
-ファイル名は `exc授業回2桁_問題番号2桁.py` の形式に統一してください。第25回の第2問であれば，`exercise/exc25_02.py` とします。
-文章で答える問題は，同じ番号の `.md` ファイルに書いてください。第1問であれば，`exercise/exc25_01.md` とします。
-各 `.py` ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/exc25`）を作成する処理を書いてください。
-図は `figure_dir` に，問題番号を含むファイル名で保存してください。第4問の図であれば，`outputs/exc25/exc25_04.png` とします。
+ファイル名は `exec授業回2桁_問題番号2桁.py` の形式に統一してください。第25回の第2問であれば，`exercise/exec25_02.py` とします。
+文章で答える問題は，同じ番号の `.md` ファイルに書いてください。第1問であれば，`exercise/exec25_01.md` とします。
+各 `.py` ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/exec25`）を作成する処理を書いてください。
+図は `figure_dir` に，問題番号を含むファイル名で保存してください。第4問の図であれば，`outputs/exec25/exec25_04.png` とします。
 選択テーマの実装は，候補 handout が指定するファイル（例：`advanced_image_segmentation_demo.py`）に書き，確かめた結果や説明はそのコードのコメントに残してください。
 
 基本的にはプログラム (Python) を使って取り組むことを想定しています。
@@ -355,7 +355,7 @@ trace に使った入力とは batch size の異なる入力で一致を確か�
 ### 基礎レベル（6問）
 1. 選択テーマの問題設定を，文章で具体的に決めます。[`advanced/README.md`](advanced/README.md) と，今年選んだテーマの候補 handout を読んでから取り組んでください。
 
-    1. `exercise/exc25_01.md` を作成し，次の 6 つの見出しを順に書いてください。
+    1. `exercise/exec25_01.md` を作成し，次の 6 つの見出しを順に書いてください。
 
         - `## 選択テーマ`：テーマ名と候補 handout のファイル名
         - `## 入力`：shape，dtype，値の範囲，各軸の意味
@@ -381,7 +381,7 @@ trace に使った入力とは batch size の異なる入力で一致を確か�
     ```
 
     1. TP，FP，FN，TN を数え，pixel accuracy，precision，recall，Dice，IoU を手計算してください。
-    2. `exercise/exc25_02.py` で，0 か 1 を要素とする配列 `pred` と `target` を受け取り，TP，FP，FN，TN を返す関数 `confusion_counts(pred, target)` を定義してください。さらに，その 4 つの値から 5 つの指標を計算し，`{"accuracy": ..., "precision": ..., "recall": ..., "dice": ..., "iou": ...}` という辞書で返す関数 `binary_metrics(pred, target)` を定義してください。2 次元の mask でも 1 次元の label でも使えるようにしてください。
+    2. `exercise/exec25_02.py` で，0 か 1 を要素とする配列 `pred` と `target` を受け取り，TP，FP，FN，TN を返す関数 `confusion_counts(pred, target)` を定義してください。さらに，その 4 つの値から 5 つの指標を計算し，`{"accuracy": ..., "precision": ..., "recall": ..., "dice": ..., "iou": ...}` という辞書で返す関数 `binary_metrics(pred, target)` を定義してください。2 次元の mask でも 1 次元の label でも使えるようにしてください。
     3. 2 の関数で 1 の値を計算し，手計算の結果と比較してください。
     4. `pred` と `target` がどちらもすべて 0 の場合（`np.zeros((4, 4), dtype=int)`）に，precision，recall，Dice，IoU の計算がどうなるかを予想してください。実行して確かめ，エラーや `nan` になる場合は，その場合の値の定義を決めて関数を直してください。決めた定義とその理由をコメントに書いてください。
     5. precision と recall の定義式を F1 の式に代入し，F1 が $2TP/(2TP+FP+FN)$ に等しいこと，つまり Dice と常に等しいことを示してください。
@@ -394,10 +394,10 @@ trace に使った入力とは batch size の異なる入力で一致を確か�
     ```
 
     1. 全画素を背景と予測する場合（`np.zeros_like(target)`）と，全画素を前景と予測する場合（`np.ones_like(target)`）のそれぞれについて，10 枚の全画素をまとめて数えたときの TP，FP，FN，TN と，pixel accuracy，Dice を手計算してください。
-    2. `exercise/exc25_03.py` に第2問の 2 つの関数を書き，1 の値を確かめてください。
+    2. `exercise/exec25_03.py` に第2問の 2 つの関数を書き，1 の値を確かめてください。
     3. `rng = np.random.default_rng(0)` を使い，各画素を確率 0.5 で前景とする予測 `(rng.random(target.shape) < 0.5).astype(np.int64)` を作って，pixel accuracy と Dice を計算してください。
     4. 全画素を背景と予測すると，pixel accuracy は高いのに Dice が 0 になる理由を，1 で求めた TP，FP，FN，TN を使って説明してください。
-    5. 選択テーマについて自明なベースラインを 1 つ決め，その評価指標の値を計算してください。例えば，segmentation では全画素を背景とする予測，tagging ではクラスごとに学習データで多い方の値（0 か 1）を常に予測する方法，representation learning では学習前の encoder，PCA では平均だけを使う再構成（$k=0$），効率化と export では trace 前の model の計測時間を使えます。値と計算方法を `exercise/exc25_01.md` の `## ベースライン` に追記してください。
+    5. 選択テーマについて自明なベースラインを 1 つ決め，その評価指標の値を計算してください。例えば，segmentation では全画素を背景とする予測，tagging ではクラスごとに学習データで多い方の値（0 か 1）を常に予測する方法，representation learning では学習前の encoder，PCA では平均だけを使う再構成（$k=0$），効率化と export では trace 前の model の計測時間を使えます。値と計算方法を `exercise/exec25_01.md` の `## ベースライン` に追記してください。
 
 4. 1 バッチでの過学習を使って，学習の処理に誤りがないかを確かめます。次の 8 個のデータと model を使います。正解の label は乱数で決めたものであり，入力との間に規則はありません。
 
@@ -410,22 +410,22 @@ trace に使った入力とは batch size の異なる入力で一致を確か�
     ```
 
     1. 学習前の `nn.CrossEntropyLoss` の値を，解説の第5節の理論値を使って予想してください。
-    2. `exercise/exc25_04.py` で学習前の損失を計算し，1 の予想と比較してください。
+    2. `exercise/exec25_04.py` で学習前の損失を計算し，1 の予想と比較してください。
     3. `torch.optim.Adam(model.parameters(), lr=1e-2)` を使い，同じ 8 個のデータで 200 回更新してください。各回の損失を記録し，最後の損失と，8 個のデータに対する正解率を表示してください。
-    4. 正解の label を更新のたびに並べ替えてしまう誤りを入れた学習を行ってください。具体的には，`torch.manual_seed(0)` から model を作り直し，損失を `loss_fn(model(x), y[torch.randperm(8)])` で計算して，3 と同じ条件で 200 回更新してください。3 と 4 の損失の推移を 1 枚の図に描き，`outputs/exc25/exc25_04.png` に保存してください。
+    4. 正解の label を更新のたびに並べ替えてしまう誤りを入れた学習を行ってください。具体的には，`torch.manual_seed(0)` から model を作り直し，損失を `loss_fn(model(x), y[torch.randperm(8)])` で計算して，3 と同じ条件で 200 回更新してください。3 と 4 の損失の推移を 1 枚の図に描き，`outputs/exec25/exec25_04.png` に保存してください。
     5. 4 で損失が 0 に近づかない理由を説明してください。また，入力との間に規則がない label でも 3 で損失がほぼ 0 になったことから，1 バッチでの過学習が成功しただけでは model の良さを示せない理由を説明してください。
 
 5. 選択テーマの最小実装を作り，shape と動作を確かめます。
 
     1. 候補 handout の基礎レベル第1問と第2問を，候補 handout が指定するファイルに実装してください。
-    2. データの個数と主な配列の shape を，`exercise/exc25_01.md` の内容から予想してください。主な配列とは，model の入力と出力，PCA では `X`，`Z`，`X_recon`，効率化と export では計測に使う入力と model の出力です。予想を `assert` で書いて実行し，一致しなかった場合は理由をコメントに書いてください。
-    3. 学習を行うテーマ（segmentation，tagging，representation learning）では，学習前の損失を解説の第5節の理論値から予想し，実際の値と比較してください。次に，dataset の先頭 4 サンプルだけを 1 つのバッチとして 200 回更新し，損失の推移を `outputs/exc25/exc25_05.png` に保存してください。損失が下がり続けない場合は，第4問と解説の第5節を参考に原因を調べてください。
+    2. データの個数と主な配列の shape を，`exercise/exec25_01.md` の内容から予想してください。主な配列とは，model の入力と出力，PCA では `X`，`Z`，`X_recon`，効率化と export では計測に使う入力と model の出力です。予想を `assert` で書いて実行し，一致しなかった場合は理由をコメントに書いてください。
+    3. 学習を行うテーマ（segmentation，tagging，representation learning）では，学習前の損失を解説の第5節の理論値から予想し，実際の値と比較してください。次に，dataset の先頭 4 サンプルだけを 1 つのバッチとして 200 回更新し，損失の推移を `outputs/exec25/exec25_05.png` に保存してください。損失が下がり続けない場合は，第4問と解説の第5節を参考に原因を調べてください。
     4. 学習を行わないテーマでは，次を確かめてください。PCA では，`Vt @ Vt.T` が単位行列に近いことと，第1主成分だけで再構成したときの二乗誤差の和が 2 番目以降の特異値の 2 乗の和（2 次元のデータでは 2 番目の特異値の 2 乗）に等しいことを確かめてください。効率化と export では，trace 前後の出力が `torch.allclose` で一致することと，同じ条件で 5 回計測した時間の平均と標準偏差を確かめてください。
     5. 確かめた内容と結果をコメントに書いてください。予想と異なる結果が出た場合は，入力，model，損失，評価のどこを疑ったかも書いてください。
 
 6. 第26回以降に同じ処理を再実行できるように，実行記録を残します。
 
-    1. `exercise/exc25_06.md` を作成し，次の 4 つの見出しを順に書いてください。
+    1. `exercise/exec25_06.md` を作成し，次の 4 つの見出しを順に書いてください。
 
         - `## 実行したコマンド`：作業リポジトリのルートで実行するコマンドを，実行した順に書く
         - `## 生成された保存物`：ファイル名と内容（図，数値，model など）
@@ -439,7 +439,7 @@ trace に使った入力とは batch size の異なる入力で一致を確か�
 1. 第26回で比較する条件を決めます。
 
     1. 候補 handout の発展レベルと解説の第2節を参考に，比較する条件を 2 つ選んでください。例えば，threshold，評価指標，batch size，前処理，model の幅，学習率，計測回数などから選べます。
-    2. `exercise/exc25_07.md` に `## 比較条件の候補` を作り，条件ごとに「変える値（2〜3 通り）」「固定する条件」「評価指標の変化の予想」を書いてください。
+    2. `exercise/exec25_07.md` に `## 比較条件の候補` を作り，条件ごとに「変える値（2〜3 通り）」「固定する条件」「評価指標の変化の予想」を書いてください。
     3. それぞれの条件を比較する価値がある理由を，最小実装で気づいたこと（損失の下がり方，評価指標の値，計測のばらつきなど）と結びつけて説明してください。
 
 2. threshold を変えると評価指標がどう変わるかを調べます。8 個のサンプルについて，model が出力した正例の確率 `probs` と正解 `target` が次のように得られたとします。
@@ -450,12 +450,12 @@ trace に使った入力とは batch size の異なる入力で一致を確か�
     ```
 
     1. threshold を 0.3，0.5，0.7 とし，それぞれで予測 `(probs >= threshold).astype(int)` を作って，precision，recall，F1 を手計算してください。
-    2. `exercise/exc25_08.py` で，threshold を `np.linspace(0, 1, 101)` の 101 通りに変えて precision，recall，F1 を計算してください。F1 は，基礎レベル第2問の 5 で示した $2TP/(2TP+FP+FN)$ で計算してください。予測に 1 が 1 つもない threshold での precision には，基礎レベル第2問で決めた定義を使ってください。3 つの値を横軸 threshold の 1 枚の図に描き，`outputs/exc25/exc25_08.png` に保存してください。
+    2. `exercise/exec25_08.py` で，threshold を `np.linspace(0, 1, 101)` の 101 通りに変えて precision，recall，F1 を計算してください。F1 は，基礎レベル第2問の 5 で示した $2TP/(2TP+FP+FN)$ で計算してください。予測に 1 が 1 つもない threshold での precision には，基礎レベル第2問で決めた定義を使ってください。3 つの値を横軸 threshold の 1 枚の図に描き，`outputs/exec25/exec25_08.png` に保存してください。
     3. threshold を上げると precision と recall がそれぞれどう変わるかを，FP と FN の変化から説明してください。
     4. 正例の見逃しを避けたい場合と，誤検出を避けたい場合のそれぞれで，0.3，0.5，0.7 のどれを選ぶかを理由とともに答えてください。
     5. Dice と IoU の間に $\mathrm{Dice}=2\,\mathrm{IoU}/(1+\mathrm{IoU})$ が成り立つことを，TP，FP，FN を使って示してください。101 通りの threshold について両辺を計算し，差の絶対値の最大値を表示して確かめてください。
 
-3. 役割に応じて，第26回の比較を進める準備をします。自分の学年に対応する項目に取り組み，`exercise/exc25_09.md` に書いてください。
+3. 役割に応じて，第26回の比較を進める準備をします。自分の学年に対応する項目に取り組み，`exercise/exec25_09.md` に書いてください。
 
     1. B4：発展レベル第1問の条件を切り替えるために変更するファイル，関数，引数を，`## 比較の準備` に 3 行以内で書いてください。
     2. M：B4 が第26回で比較を再実行できるように，必要な実行コマンドと変更箇所を `## 再実行の手順` に 3 行以内で整理してください。B4 の `## 比較の準備` を読み，不足している情報があれば `## 不足している情報` に書いてください。

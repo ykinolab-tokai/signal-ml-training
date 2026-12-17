@@ -15,7 +15,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-figure_dir = Path("outputs/exc05")
+figure_dir = Path("outputs/exec05")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 

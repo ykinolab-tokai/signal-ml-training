@@ -14,7 +14,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-figure_dir = Path("outputs/excXX")
+figure_dir = Path("outputs/execXX")
 figure_dir.mkdir(parents=True, exist_ok=True)
 ```
 
@@ -43,10 +43,10 @@ print(...)  # {実際に実行して確かめた出力}
 作業場所・保存先・説明の残し方は [共通手順](../handouts/README.md#作業場所と保存先) に従ってください。
 演習ファイルは，自分の作業リポジトリ（ `~/workspace/signal-ml-work` ）直下の `exercise/` 以下に置いてください。
 以下の相対パスは，自分の作業リポジトリを基準とします。
-ファイル名は `exc授業回2桁_問題番号2桁.py` の形式に統一してください。第XX回の第1問であれば，`exercise/excXX_01.py` とします。
-各ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/excXX`）を作成する処理を書いてください。
-図は `figure_dir` に，問題番号を含むファイル名で保存してください。第1問の図であれば，`outputs/excXX/excXX_01.png` とします。
-{乱数の既定，文章で答える問題の保存先（`exercise/excXX_YY.md`）など，この回の約束があれば書く。}
+ファイル名は `exec授業回2桁_問題番号2桁.py` の形式に統一してください。第XX回の第1問であれば，`exercise/execXX_01.py` とします。
+各ファイルの先頭には，解説の冒頭にある `import` 文と，保存先ディレクトリ `figure_dir`（`outputs/execXX`）を作成する処理を書いてください。
+図は `figure_dir` に，問題番号を含むファイル名で保存してください。第1問の図であれば，`outputs/execXX/execXX_01.png` とします。
+{乱数の既定，文章で答える問題の保存先（`exercise/execXX_YY.md`）など，この回の約束があれば書く。}
 
 基本的にはプログラム (Python) を使って取り組むことを想定しています。
 ただし，次の 2 種類の指示がある問題は，プログラムを実行する前に自分で考えてください。
@@ -58,15 +58,15 @@ print(...)  # {実際に実行して確かめた出力}
 1. {この問題で確かめることを 1 文で書く}。{固定する入力・条件}とします。
 
     1. {実行前に予想または手計算する内容}
-    2. `exercise/excXX_01.py` で，{実装する処理と表示する値}。1 の結果と比較してください。
-    3. {図を描く場合は，描く内容と保存先 `outputs/excXX/excXX_01.png`}。
+    2. `exercise/execXX_01.py` で，{実装する処理と表示する値}。1 の結果と比較してください。
+    3. {図を描く場合は，描く内容と保存先 `outputs/execXX/execXX_01.png`}。
     4. {結果を確認する観点と，なぜその結果になるかを説明させる問い}。
 
 ### 発展レベル（N問）
 1. {基礎の理解を使った比較・解釈・設計判断を 1 文で書く}。{比較条件と評価の観点}とします。
 
     1. {予想する内容}
-    2. `exercise/excXX_{基礎レベルの問題数 + 1}.py` で，{比較の実装と保存物}。
+    2. `exercise/execXX_{基礎レベルの問題数 + 1}.py` で，{比較の実装と保存物}。
     3. {どの案を採るか，何を重視するかを理由とともに説明させる問い}。
 
 ## 詰まったときに見る資料
