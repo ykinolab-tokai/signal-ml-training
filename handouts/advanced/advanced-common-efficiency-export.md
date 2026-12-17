@@ -36,5 +36,5 @@
 - report に、batch size による見え方の違いが説明されている。
 
 ## 詰まったときに見る資料
-- PyTorch docs: [`torch.jit.trace`](https://docs.pytorch.org/docs/stable/generated/torch.jit.trace.html)
+- PyTorch docs: [`torch.jit.trace`](https://docs.pytorch.org/docs/2.7/generated/torch.jit.trace.html)
 - Python docs: [`time.perf_counter`](https://docs.python.org/3/library/time.html#time.perf_counter)

@@ -577,7 +577,8 @@ print(round(np.max(restored), 3), round(np.max(x16), 3), round(np.max(x32), 3)) 
     6. 処理時間の列（declipping の `time_per_sec`，画像位置合わせの `time`）が一致しない理由を説明してください。処理時間以外の列が一致しない場合は，原因（seed の指定漏れ，パラメータの違い，入力データの違いなど）を調べて `## 再実行の方法` を直し，その原因を `exercise/exec14_07.md` に書いてください。
 
 ## 詰まったときに見る資料
-- [第13回 信号処理プロジェクト](13-sp-projects.md)
-- [`06-probability.md`](06-probability.md)
-- [`../textbook/markdown/ch08-applied-matplotlib.md`](../textbook/markdown/ch08-applied-matplotlib.md)
-- Python docs: [`csv`](https://docs.python.org/3/library/csv.html)
+
+- [第13回　信号処理プロジェクトの課題一覧](13-sp-projects.md)
+- [第3回　Matplotlibでグラフを描く](03-math-basics-numpy-matplotlib.md#5-直線のグラフと-matplotlib)
+- [第6回　標本と統計量](06-probability.md#3-標本と統計量)
+- [Python　CSVファイルの読み書き](https://docs.python.org/ja/3.12/library/csv.html)

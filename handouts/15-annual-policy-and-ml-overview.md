@@ -391,6 +391,8 @@ test の結果を見てハイパーパラメータを選び直すと，test の�
     3. 生成 AI の出力を採用する前に自分で実行し，予想と結果を確かめる必要がある理由を，「再現性」と「責任の所在」の 2 つの観点から説明してください。
 
 ## 詰まったときに見る資料
-- [`../README.md`](../README.md)
-- [`../textbook/markdown/ch21-regression-analysis.md`](../textbook/markdown/ch21-regression-analysis.md)
-- [`../textbook/markdown/ch22-introduction-to-scikit-learn.md`](../textbook/markdown/ch22-introduction-to-scikit-learn.md)
+
+- [演習の進め方とレベルの選び方](README.md#演習の進め方)
+- [第15回　教師あり学習の流れ](#4-教師あり学習の流れ)
+- [第15回　学習・検証・テスト用のデータの分け方](#データの分割)
+- [scikit-learn　モデルの学習と予測の基本](https://scikit-learn.org/stable/getting_started.html)

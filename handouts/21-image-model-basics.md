@@ -549,7 +549,8 @@ $P$ には，カーネルの大きさが 1 の畳み込み層（1×1 の畳み�
     4. `P = block.shortcut` の重みの形を表示してください。`W = P.weight[:, :, 0, 0]`，`b = P.bias` として，`P(x)[0, :, 3, 5]` と `W @ x[0, :, 6, 10] + b` が一致することを `torch.allclose` で確かめてください。この結果を使って，1×1 の畳み込みが各位置で行う計算を，第5回の行列とベクトルの積で説明してください。また，出力の位置 `(3, 5)` が入力の位置 `(6, 10)` に対応する理由を，ストライドから説明してください。
 
 ## 詰まったときに見る資料
-- [`12-image-signals.md`](12-image-signals.md)
-- [`../textbook/markdown/ch23-basics-of-neural-networks.md`](../textbook/markdown/ch23-basics-of-neural-networks.md)
-- [PyTorch: torch.nn.Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)
-- [PyTorch: torch.nn.MaxPool2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html)
+
+- [第12回　画像の畳み込みとフィルタ](12-image-signals.md#5-線形シフト不変システム)
+- [第19回　PyTorchでのモデル定義](19-neural-network-regression-and-classification.md#2-pytorch-でのモデル定義)
+- [PyTorch　2次元畳み込み層（`Conv2d`）](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)
+- [PyTorch　最大値プーリング（`MaxPool2d`）](https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html)

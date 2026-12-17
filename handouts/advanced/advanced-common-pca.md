@@ -34,5 +34,7 @@ SVD による PCA と再構成を実装し，平均中心化の影響を説明�
 - 発展課題で、中心化の有無による違いを shape ではなく意味の違いとして説明している。
 
 ## 詰まったときに見る資料
-- [`05-linear-algebra.md`](../05-linear-algebra.md)
-- [`../textbook/markdown/ch06a-basics-of-linear-algebra.md`](../../textbook/markdown/ch06a-basics-of-linear-algebra.md)
+
+- [第5回　ベクトルの射影と射影行列](../05-linear-algebra.md#5-射影)
+- [第6回　中心化と標準化](../06-probability.md#5-中心化と標準化)
+- [NumPy　特異値分解（`np.linalg.svd`）](https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html)
