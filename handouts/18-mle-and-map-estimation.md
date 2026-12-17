@@ -538,7 +538,8 @@ print(torch.allclose(model_a.bias, model_b.bias))      # True
     4. 3 の logits について，正解のクラスを 0 としたときの損失 $-\log\mathrm{softmax}(\boldsymbol{z})_0 = -z_0 + \log\sum_j e^{z_j}$ を，`torch.logsumexp` を使って計算してください。その値が，`nn.CrossEntropyLoss` で計算した値と一致することを確かめてください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch06b-basics-of-probability-statistics.md`](../textbook/markdown/ch06b-basics-of-probability-statistics.md)
-- [`06-probability.md`](06-probability.md)
-- [PyTorch: BCEWithLogitsLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html)
-- [PyTorch: CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)
+
+- [第6回　確率変数と確率分布](06-probability.md#1-確率変数と確率分布)
+- [第16回　ridge回帰と正則化](16-continuous-optimization.md#ridge-回帰)
+- [PyTorch　二値分類の損失関数（`BCEWithLogitsLoss`）](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html)
+- [PyTorch　多クラス分類の損失関数（`CrossEntropyLoss`）](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)

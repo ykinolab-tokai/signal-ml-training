@@ -155,7 +155,7 @@ def build(root: Path) -> Path:
         index = json.loads(pandoc("--from=gfm", "--to=json", text=(
             "# 配布資料一覧\n\n"
             "各回の資料を選んでください。各HTMLファイルは単独で配布でき，本文と数式はオフラインでも読めます。"
-            "他の回・教科書・公式ドキュメントへの参照リンクを開くにはインターネット接続が必要です。\n"
+            "各回の本文から他の配布資料や外部資料へのリンクを開くにはインターネット接続が必要です。\n"
         )))
         for number, (heading, entries) in enumerate(groups.items()):
             if entries:

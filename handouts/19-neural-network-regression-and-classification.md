@@ -543,6 +543,8 @@ NumPy 配列は `torch.tensor(..., dtype=torch.float32)` で tensor に変換し
     3. 1 の予想と結果を比較してください。パラメータの総数（基礎第6問）は 3 つの条件で同じであることに注意して，データ数が増えると過学習が起こりにくくなる理由を，予測曲線が各点のノイズに合わせて曲がる余地と結びつけて説明してください。
 
 ## 詰まったときに見る資料
-- [`../textbook/markdown/ch23-basics-of-neural-networks.md`](../textbook/markdown/ch23-basics-of-neural-networks.md)：層の計算，目的関数，誤差逆伝播法，勾配消失
-- [PyTorch tutorial: Build the Neural Network](https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html)
-- [PyTorch docs: torch.nn](https://docs.pytorch.org/docs/stable/nn.html)
+
+- [第17回　自動微分と勾配の計算](17-pytorch-basics.md#2-自動微分)
+- [第18回　softmaxと交差エントロピー](18-mle-and-map-estimation.md#4-softmax-と-cross-entropy)
+- [PyTorch　ニューラルネットワークの組み立て方](https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html)
+- [PyTorch　層と損失関数の一覧（`torch.nn`）](https://docs.pytorch.org/docs/stable/nn.html)

@@ -483,6 +483,8 @@ print(batch_grads.mean(axis=0))  # [-17.5  -8. ]
     4. 2 の予想と結果を比較してください。また，$x$ 方向と $y$ 方向で極小点に近づく速さが異なる理由と，学習率の上限が $y$ 方向で決まる理由を説明してください。
 
 ## 詰まったときに見る資料
-- [`04-differentiation-and-integration.md`](04-differentiation-and-integration.md)
-- [`../textbook/markdown/ch21-regression-analysis.md`](../textbook/markdown/ch21-regression-analysis.md)
-- [`../textbook/markdown/ch23-basics-of-neural-networks.md`](../textbook/markdown/ch23-basics-of-neural-networks.md)
+
+- [第4回　微分の公式と連鎖律](04-differentiation-and-integration.md#3-微分の公式)
+- [第5回　逆行列と連立一次方程式](05-linear-algebra.md#6-逆行列と連立一次方程式)
+- [第15回　教師あり学習の損失関数](15-annual-policy-and-ml-overview.md#損失関数)
+- [scikit-learn　最小二乗法とridge回帰](https://scikit-learn.org/stable/modules/linear_model.html)
