@@ -17,10 +17,10 @@
 | [第6・7節　Python と VS Code の準備](#6-授業用の-python-を準備する) | 授業用の Python 3.12 が動き，VS Code で自分のファイルを開ける |
 | [第8・9節　実行と記録](#8-python-で図を作り保存先を確かめる) | 図の保存先と，GitHub に送るファイルの確認方法が分かる |
 
-**解答ファイルの先頭に書くコード**
+**図を保存するための準備**
 
 次のコードは，Python で計算や作図に使う機能を読み込み，図を保存するフォルダを用意する。
-**ここではまだ入力しない。** 演習で解答ファイルを作るときに使う。
+**ここではまだ入力しない。** 第8節の作図例と演習の大問2で使う。
 
 ```python
 import sys
@@ -606,85 +606,65 @@ Git では，作業の流れごとに名前を付けて履歴を分けられる�
 
 ## 演習
 
-環境の準備は全員共通です。第7節までの確認を済ませ，第8・9節の例を読んだら，基礎・標準・発展から**一つ**を選び，そのレベルの**大問3問**（計9小問）に取り組んでください。
-どのレベルでも，Python の実行環境を確かめ，正弦波の図を保存し，プログラムと図を GitHub 上の自分の作業リポジトリに送ります。
+環境の準備は全員共通です。第7節までの確認を済ませ，第8・9節の例を読んでください。
+次の表を参考に，基礎・標準・発展から**一つのレベル**を選んでください。
+大問1から大問3まで，**同じレベルの問題**に取り組みます。
+各大問では，冒頭の説明を読んでから，選んだレベルの3小問に答えてください（計9小問）。
+最後に，解答ファイル3本と図1枚を GitHub 上の自分の作業リポジトリに送ります。
 
-選んだレベルの問題に進む前に，表の下にある「解答の書き方」を読み，「共通の準備」を済ませてください。
-
-| レベル | 主な課題 | 解答ファイル |
-| --- | --- | --- |
-| [基礎](#基礎レベル大問3問) | 手順に沿って実行し，Python の場所，図の保存先，記録するファイルを確かめる | `exercise/exec01_basics.py` |
-| [標準](#標準レベル大問3問) | 仮想環境の有効化，現在地の移動，ファイルの選択によって結果がどう変わるかを比べる | `exercise/exec01_standard.py` |
-| [発展](#発展レベル大問3問) | 現在地に左右されない保存方法を試し，どの時点の変更が記録されるかを差分から読み取る | `exercise/exec01_advanced.py` |
+| レベル | 大問1 | 大問2 | 大問3 |
+| --- | --- | --- | --- |
+| 基礎 | Python の場所の確認 | 図の保存と確認 | 記録するファイルの選択 |
+| 標準 | 仮想環境の有効化前後の比較 | 相対パスの比較 | 図を追加する前後の比較 |
+| 発展 | Python の直接指定 | 現在地に依存しない保存先 | 編集前後の差分の比較 |
 
 **解答の書き方**
 
-3問分の解答を，選んだレベルのファイルにまとめます。図は `outputs/exec01/` に保存します。
-どちらのパスも[作業リポジトリ](README.md#作業場所と保存先)のルートを基準とします。
-`# 大問1` のようなコメントで区切り，次の順に進めます。別のレポートは不要です。
+[作業リポジトリ](README.md#作業場所と保存先)の `exercise/` に，大問ごとに解答ファイルを一つ作成してください。
+ファイル名は，大問1が `exec01_01.py`，大問2が `exec01_02.py`，大問3が `exec01_03.py` です。
+すでにあるファイルは開いて続きから作業し，まだないファイルだけを作成してください。
+各ファイルの先頭に `# 基礎` のように選んだレベルをコメントで書き，次の順に解答してください。
 
 - **予想**　実行する前に，何が表示されるか，どこに保存されるかなど，問いに対する予想をコメントに書きます。
 - **実行**　ファイルを保存してからコマンドを実行し，予想と結果を比べます。結果のうち，判断の根拠になった部分をコメントに残します。
 - **考察**　結果をもとに，問いへの答えを1〜2文のコメントにまとめます。予想と違った場合は，その理由も説明します。
 
-**共通の準備**
+**作業を始める前に**
 
-1. 第7節の手順で作業リポジトリを VS Code で開きます。VS Code とは別に，Ubuntu または Mac のターミナルを新しく開き，次のコマンドを実行してください。**大問1から始める場合は，問題文の指示があるまで仮想環境を有効にしません。**
+第7節の手順で作業リポジトリを VS Code で開きます。
+VS Code とは別に，Ubuntu または Mac のターミナルを新しく開き，次のコマンドを実行してください。
+大問1から始める場合は，問題文の指示があるまで仮想環境を有効にしません。
 
-    ```bash
-    cd ~/workspace/signal-ml-work
-    git remote -v
-    git status
-    ```
+```bash
+cd ~/workspace/signal-ml-work
+git remote -v
+git status
+```
 
-2. `origin` が自分の作業リポジトリを指し，`git status` に `On branch main` と `up to date with 'origin/main'` が表示されることを確認します。
-   未送信のコミットがある場合や，`Changes to be committed` に今回の提出と関係のないファイルがある場合は，先に担当教員に相談してください。
-3. VS Code で `exercise` を開き，選んだレベルの解答ファイルを探します。
-   **すでにある場合は，そのファイルを開き，続きから作業してください。**
-   まだない場合は，表に示した名前でファイルを作り，[解説の冒頭](#解説)のコードを写して，次の2行を加えて保存してください。
-
-    ```python
-    print(sys.executable)
-    print(Path.cwd())
-    ```
+`origin` が自分の作業リポジトリを指し，`git status` に `On branch main` と `up to date with 'origin/main'` が表示されることを確認します。
+未送信のコミットがある場合や，`Changes to be committed` に今回の提出と関係のないファイルがある場合は，先に担当教員に相談してください。
 
 **途中から再開するとき**
 
-新しいターミナルで大問2の作図を再開するときは，作業リポジトリのルートで `source .venv/bin/activate` を実行してください。
 すでに書いたコードはそのまま使い，まだ書いていない部分だけを追記してください。
-提出済みの考察だけを直す場合は，コメントを修正して保存し，そのまま[GitHub に送る手順](#github-に送る手順)に進んでください。図を作り直す必要はありません。
+提出済みの考察だけを直す場合は，該当するファイルのコメントを修正して保存し，最後の「GitHub に送る手順」に進んでください。
+図を作り直す必要はありません。
 
-**以前の図を残したいとき**
+### 大問1　Pythonの実行環境
 
-作図用コードを含むスクリプトを実行すると，保存先にある同名の図が上書きされます。
-残しておきたい図は，**実行前に作業リポジトリの外にコピー**してください。
-
-<a id="作図用コード" name="作図用コード"></a>
-
-**大問2で使うコード**
-
-次のコードは，選んだレベルの大問2で `image_name` を指定した後に一度だけ追記します。ここではまだ入力しません。
-`np.sin` は，各点で正弦の値を求めます。
-図を保存したら，VS Code で開いてください。横軸の 0 から $2\pi$（約6.28）までが正弦波の1周期です。グラフが高さ 0 から始まり，山と谷を一つずつ描いて高さ 0 に戻ることを確認してください。
+ターミナルでスクリプトを実行し，授業用の仮想環境にある Python が使われたかどうかを確かめます。
+VS Code で `exercise/exec01_01.py` に次のコードを書いて保存してください。
+`print(sys.executable)` は実行中の Python の場所を，`print(Path.cwd())` は実行時の現在地を表示します。
 
 ```python
-x = np.linspace(0, 2 * np.pi, 400)
-y = np.sin(x)
-print(x.shape)
+import sys
+from pathlib import Path
 
-fig, ax = plt.subplots()
-ax.plot(x, y)
-ax.set_xlabel("x")
-ax.set_ylabel("sin(x)")
-saved_path = figure_dir / image_name
-fig.savefig(saved_path, dpi=150)
-plt.close(fig)
-print(saved_path.resolve())
+print(sys.executable)
+print(Path.cwd())
 ```
 
-### 基礎レベル（大問3問）
-
-#### 大問1　どの Python が動いているか
+#### 基礎　どの Python が動いているか
 
 1. **予想**　仮想環境を有効にした後，`which python` とスクリプトの `print(sys.executable)` が表示するパスは一致しますか。
 2. **実行**　次のコマンドを順に実行し，スクリプトが最初に表示したパスを `which python` の結果と比べてください。
@@ -693,37 +673,12 @@ print(saved_path.resolve())
     source .venv/bin/activate
     which python
     python --version
-    python exercise/exec01_basics.py
+    python exercise/exec01_01.py
     ```
 
 3. **考察**　授業用の Python 3.12 で実行できたと判断するには，パスのどの部分と，どのコマンドの結果を確認すればよいですか。
 
-#### 大問2　図を保存して開く
-
-`image_name = "exec01_basics_sine.png"` と書き，その下に[大問2で使うコード](#作図用コード)を追記してください。
-
-1. **予想**　大問1で表示された現在地と `figure_dir` をもとに，図の保存先を絶対パスで書いてください。
-2. **実行**　`python exercise/exec01_basics.py` を実行し，`(400,)` と図の絶対パスを確認してください。`outputs/exec01/exec01_basics_sine.png` を開き，図を確かめてください。
-3. **考察**　スクリプトがある `exercise` の下に図が保存されなかったのはなぜですか。現在地と相対パスの関係から説明してください。
-
-#### 大問3　記録するファイルを選ぶ
-
-1. **予想**　解答ファイル，図，`.venv` のうち，`git status --untracked-files=all` に表示されるのはどれですか。
-2. **実行**　次のコマンドを順に実行し，`git add` の前後で解答ファイルと図がどの見出しの下に表示されるかを確かめてください。
-
-    ```bash
-    git status --untracked-files=all
-    git add exercise/exec01_basics.py outputs/exec01/exec01_basics_sine.png
-    git status
-    ```
-
-3. **考察**　`.venv` が一覧に表示されない理由を，`.gitignore` の記述から説明してください。
-
-考察を保存したら，[GitHub に送る手順](#github-に送る手順)に進んでください。
-
-### 標準レベル（大問3問）
-
-#### 大問1　仮想環境を有効にする前後を比べる
+#### 標準　仮想環境を有効にする前後を比べる
 
 1. **予想**　`source .venv/bin/activate` の前後で，`which python` と `python --version` はそれぞれ何を表示しますか。見つからないと予想する場合も，そのように書いてください。
 2. **実行**　次のコマンドを順に実行してください。最初の2行では Python が見つからなくても，3行目に進めます。最後に，スクリプトを実行した Python のパスを，有効化後の `which python` の結果と比べてください。
@@ -734,59 +689,80 @@ print(saved_path.resolve())
     source .venv/bin/activate
     which python
     python --version
-    python exercise/exec01_standard.py
+    python exercise/exec01_01.py
     ```
 
 3. **考察**　同じ `python` というコマンドで授業用の Python を起動できるようになる仕組みを，`PATH` の検索順序から説明してください。
 
-#### 大問2　別のディレクトリから同じ図を探す
-
-`image_name = "exec01_standard_sine.png"` と書き，その下に[大問2で使うコード](#作図用コード)を追記してください。
-
-1. **予想**　作業リポジトリのルートで実行して保存した図を，ルートと `exercise` のそれぞれから指定するには，どのような相対パスを使いますか。
-2. **実行**　`python exercise/exec01_standard.py` を実行して図を開いてください。ルートで `ls` の後に予想したパスを指定し，続いて `cd exercise` で移動してもう一方のパスを試してください。どちらもファイル名が表示されたら，`cd ..` でルートに戻ってください。
-3. **考察**　同じ図を指すのに相対パスが変わるのはなぜですか。二つの現在地から図までの経路を比べて説明してください。
-
-#### 大問3　スクリプトだけを選ぶと何が記録されるか
-
-1. **予想**　解答ファイルだけを `git add` すると，`git diff --cached --stat` に図の名前も表示されますか。
-2. **実行**　次のコマンドを順に実行し，`git status` と `git diff --cached --stat` の両方で，図を追加する前後の表示を比べてください。
-
-    ```bash
-    git add exercise/exec01_standard.py
-    git status --untracked-files=all
-    git diff --cached --stat
-    git add outputs/exec01/exec01_standard_sine.png
-    git status
-    git diff --cached --stat
-    ```
-
-3. **考察**　図のファイル名が `git status` に表示されても，次のコミットに含まれるとは限りません。どの表示から判断できるかを説明してください。
-
-考察を保存したら，[GitHub に送る手順](#github-に送る手順)に進んでください。
-
-### 発展レベル（大問3問）
-
-#### 大問1　仮想環境の Python を直接指定する
+#### 発展　仮想環境の Python を直接指定する
 
 1. **予想**　仮想環境を有効にする前に `.venv/bin/python` を直接指定した場合と，有効にした後に `python` とだけ入力した場合で，実行する Python は同じですか。
 2. **実行**　次のコマンドを順に実行し，2回の `sys.executable` の表示と `which python` の結果を比べてください。
 
     ```bash
-    .venv/bin/python exercise/exec01_advanced.py
+    .venv/bin/python exercise/exec01_01.py
     source .venv/bin/activate
     which python
-    python exercise/exec01_advanced.py
+    python exercise/exec01_01.py
     ```
 
 3. **考察**　二つの実行方法のうち，`PATH` の検索順序に依存するのはどちらですか。コマンドの書き方をもとに説明してください。
 
-#### 大問2　現在地が変わっても保存先を同じにする
+### 大問2　正弦波の図と保存先
 
-`image_name = "exec01_advanced_sine.png"` と書き，その下に[大問2で使うコード](#作図用コード)を追記してください。
+正弦波の図を保存し，ターミナルの現在地と図の保存先の関係を調べます。
+作業リポジトリのルートから始めます。新しいターミナルで再開するときは，ルートで `source .venv/bin/activate` を実行してください。
+
+`exercise/exec01_02.py` に次のコードを書いてください。
+`np.sin` は各点で正弦の値を求めます。実行すると，現在地，配列の形，図の絶対パスがこの順に表示されます。
+**実行前に，選んだレベルの手順を読んでください。** 発展では保存先の指定方法を変更します。
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from pathlib import Path
+
+figure_dir = Path("outputs/exec01")
+figure_dir.mkdir(parents=True, exist_ok=True)
+print(Path.cwd())
+
+x = np.linspace(0, 2 * np.pi, 400)
+y = np.sin(x)
+print(x.shape)
+
+fig, ax = plt.subplots()
+ax.plot(x, y)
+ax.set_xlabel("x")
+ax.set_ylabel("sin(x)")
+saved_path = figure_dir / "exec01_02.png"
+fig.savefig(saved_path, dpi=150)
+plt.close(fig)
+print(saved_path.resolve())
+```
+
+実行すると，保存先にある同名の図が上書きされます。
+残しておきたい図は，**実行前に作業リポジトリの外にコピー**してください。
+
+保存した図を VS Code で開き，横軸の0から $2\pi$（約6.28）までに正弦波の1周期が描かれているかを確認します。
+グラフは高さ0から始まり，山と谷を一つずつ描いて高さ0に戻ります。
+
+#### 基礎　図を保存して開く
+
+1. **予想**　`pwd` で確認した現在地と `figure_dir` をもとに，図の保存先を絶対パスで書いてください。
+2. **実行**　`python exercise/exec01_02.py` を実行し，`(400,)` と図の絶対パスを確認してください。`outputs/exec01/exec01_02.png` を開き，図を確かめてください。
+3. **考察**　スクリプトがある `exercise` の下に図が保存されなかったのはなぜですか。現在地と相対パスの関係から説明してください。
+
+#### 標準　別のディレクトリから同じ図を探す
+
+1. **予想**　作業リポジトリのルートで実行して保存した図を，ルートと `exercise` のそれぞれから指定するには，どのような相対パスを使いますか。
+2. **実行**　`python exercise/exec01_02.py` を実行して図を開いてください。ルートで `ls` の後に予想したパスを指定し，続いて `cd exercise` で移動してもう一方のパスを試してください。どちらもファイル名が表示されたら，`cd ..` でルートに戻ってください。
+3. **考察**　同じ図を指すのに相対パスが変わるのはなぜですか。二つの現在地から図までの経路を比べて説明してください。
+
+#### 発展　現在地が変わっても保存先を同じにする
+
 `__file__` は実行中のスクリプトのパスです。`Path(__file__).resolve()` で絶対パスを求め，`.parent` で一つ上のディレクトリをたどれます。
 
-解答ファイルの冒頭にある `figure_dir = Path("outputs/exec01")` の1行を，次の2行に置き換えてください。直後の `mkdir` の行は残します。
+`exec01_02.py` にある `figure_dir = Path("outputs/exec01")` の1行を，次の2行に置き換えてください。直後の `mkdir` の行は残します。
 
 ```python
 repository_dir = Path(__file__).resolve().parent.parent
@@ -797,46 +773,80 @@ figure_dir = repository_dir / "outputs" / "exec01"
 2. **実行**　次のコマンドを順に実行し，2回の実行で表示された現在地と図の絶対パスを比べてください。保存した図も開いて確かめてください。
 
     ```bash
-    python exercise/exec01_advanced.py
+    python exercise/exec01_02.py
     cd exercise
-    python exec01_advanced.py
+    python exec01_02.py
     cd ..
     ```
 
 3. **考察**　書き換えたコードでは，どの場所を基準に保存先が決まりますか。`.parent` を2回使う理由と，元の相対パスを使う場合との違いを説明してください。
 
-#### 大問3　同じファイルの二つの状態を比べる
+### 大問3　Gitで記録するファイルの選択
 
-1. **予想**　解答ファイルを `git add` した後でコメントを1行書き足した場合，その行は `git diff` と `git diff --cached` のどちらに表示されますか。
+解答ファイル3本と大問2の図1枚を使って，`git add` で次のコミットに何が入るかを確かめます。
+大問3の解答は `exercise/exec01_03.py` に書きます。このファイルには予想，実行結果，考察をすべて `#` で始まるコメントとして書いてください。
+ターミナルで作業リポジトリのルートに移動してから，Git のコマンドを実行します。
+
+まず，選んだレベルの「予想」に対する答えを書いて保存してください。
+考察まで書き終えたら，どのレベルでも最後の「GitHub に送る手順」に進んでください。
+
+#### 基礎　記録するファイルを選ぶ
+
+1. **予想**　解答ファイル3本，図，`.venv` のうち，`git status --untracked-files=all` に表示されるのはどれですか。
+2. **実行**　次のコマンドを順に実行し，`git add` の前後で解答ファイルと図がどの見出しの下に表示されるかを確かめてください。
+
+    ```bash
+    git status --untracked-files=all
+    git add exercise/exec01_01.py exercise/exec01_02.py exercise/exec01_03.py outputs/exec01/exec01_02.png
+    git status
+    ```
+
+3. **考察**　`.venv` が一覧に表示されない理由を，`.gitignore` の記述から説明してください。
+
+#### 標準　解答ファイルだけを選ぶと何が記録されるか
+
+1. **予想**　解答ファイル3本だけを `git add` すると，`git diff --cached --stat` に図の名前も表示されますか。
+2. **実行**　次のコマンドを順に実行し，`git status` と `git diff --cached --stat` の両方で，図を追加する前後の表示を比べてください。
+
+    ```bash
+    git add exercise/exec01_01.py exercise/exec01_02.py exercise/exec01_03.py
+    git status --untracked-files=all
+    git diff --cached --stat
+    git add outputs/exec01/exec01_02.png
+    git status
+    git diff --cached --stat
+    ```
+
+3. **考察**　図のファイル名が `git status` に表示されても，次のコミットに含まれるとは限りません。どの表示から判断できるかを説明してください。
+
+#### 発展　同じファイルの二つの状態を比べる
+
+1. **予想**　`exec01_03.py` を `git add` した後でコメントを1行書き足した場合，その行は `git diff` と `git diff --cached` のどちらに表示されますか。
 2. **実行**　まず，次のコマンドで解答ファイルと図を選んでください。
 
     ```bash
-    git add exercise/exec01_advanced.py outputs/exec01/exec01_advanced_sine.png
+    git add exercise/exec01_01.py exercise/exec01_02.py exercise/exec01_03.py outputs/exec01/exec01_02.png
     ```
 
-    解答ファイルの末尾に `# 保存先を確認した` と書いて保存し，次の三つの表示を比べてください。
+    `exec01_03.py` の末尾に `# 保存先を確認した` と書いて保存し，次の三つの表示を比べてください。
 
     ```bash
     git status
-    git diff -- exercise/exec01_advanced.py
-    git diff --cached -- exercise/exec01_advanced.py
+    git diff -- exercise/exec01_03.py
+    git diff --cached -- exercise/exec01_03.py
     ```
 
 3. **考察**　この時点でコミットすると，どこまでの編集が記録されますか。同じファイル名が `git status` の二つの見出しに現れる理由と結び付けて説明してください。
 
-考察を保存したら，次の手順に進んでください。
-
 ### GitHub に送る手順
 
 **どのレベルでも，最後にこの手順を行ってください。**
-選んだレベルの解答ファイルと図を開き，最後に書いた考察と図の内容を確かめてください。
-大問3で `git add` した後の変更も含めるため，次の表から自分のレベルのコマンドだけを実行してください。
+大問1〜3の解答ファイルと図を開き，最後に書いた考察と図の内容を確かめてください。
+大問3で `git add` した後の編集も含めるため，作業リポジトリのルートで次のコマンドを実行します。
 
-| レベル | 最後の編集を反映するコマンド |
-| --- | --- |
-| 基礎 | `git add exercise/exec01_basics.py outputs/exec01/exec01_basics_sine.png` |
-| 標準 | `git add exercise/exec01_standard.py outputs/exec01/exec01_standard_sine.png` |
-| 発展 | `git add exercise/exec01_advanced.py outputs/exec01/exec01_advanced_sine.png` |
+```bash
+git add exercise/exec01_01.py exercise/exec01_02.py exercise/exec01_03.py outputs/exec01/exec01_02.png
+```
 
 次のコマンドで，ブランチが `main` であることと，次のコミットに入るファイルを確認します。
 
@@ -845,10 +855,10 @@ git status
 git diff --cached --stat
 ```
 
-- **初めて提出する場合**　`git diff --cached --stat` に，選んだレベルの解答ファイルと図の2点だけが表示されます。
-- **再提出する場合**　前回のコミットから内容が変わったファイルだけが表示されます。例えば，考察だけを直した場合，表示されるのは解答ファイルだけです。図を作り直しても，内容が変わらなければ一覧には出ません。
+- **初めて提出する場合**　`git diff --cached --stat` に，解答ファイル3本（`exec01_01.py`，`exec01_02.py`，`exec01_03.py`）と図1枚（`exec01_02.png`）の計4点だけが表示されます。
+- **再提出する場合**　前回のコミットから内容が変わったファイルだけが表示されます。例えば，大問2の考察だけを直した場合，表示されるのは `exec01_02.py` だけです。図を作り直しても，内容が変わらなければ一覧には出ません。
 
-提出したい変更が `Changes not staged for commit` に残っていたら，ファイルを保存してから表のコマンドをもう一度実行し，結果を確認してください。
+提出したい変更が `Changes not staged for commit` に残っていたら，ファイルを保存してから上の `git add` をもう一度実行し，結果を確認してください。
 関係のないファイルが含まれている場合や，必要な変更が見当たらない場合は，コミットする前に大問3の手順を見直してください。
 再提出で変更が一つもなく，GitHub に最新の解答と図がそろっている場合は，ここで完了です。
 
@@ -867,7 +877,8 @@ git status
 ```
 
 最後の `git status` で `up to date` と表示され，今回の解答ファイルと図に未記録の変更がないことを確認してください。
-ブラウザで自分の非公開リポジトリの `main` を開き，最後に書いた考察と図が両方とも確認できれば完了です。
+ブラウザで自分の非公開リポジトリの `main` を開き，解答ファイル3本と図1枚を確認してください。
+最後に書いた考察まで反映されていれば完了です。
 送信に失敗した場合は，ファイルを消したり作り直したりせず，表示されたメッセージを確認して担当教員に相談してください。
 
 ## 詰まったときに見る資料
