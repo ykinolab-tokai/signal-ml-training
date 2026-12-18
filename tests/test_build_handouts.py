@@ -4,11 +4,31 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 from scripts.build_handouts import build, validate_links
 
 
 class BuildHandoutsTest(unittest.TestCase):
+    def test_project_zip_includes_only_the_three_exercise_modules(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(Path(__file__).resolve().parents[1] / "scripts/html", root / "scripts/html")
+            (root / "LICENSE").write_text("Test license", encoding="utf-8")
+            project = root / "handouts/25-ml-projects"
+            project.mkdir(parents=True)
+            (project / "01_sound.md").write_text("# 環境音\n", encoding="utf-8")
+            modules = {"sensing_inputs.py", "training.py", "practice.py"}
+            for name in modules | {"scratch.py"}:
+                (project / name).write_text(f"raise RuntimeError('{name}')\n", encoding="utf-8")
+
+            output = build(root)
+            with ZipFile(output.with_suffix(".zip")) as archive:
+                paths = {f"handouts/25-ml-projects/{name}" for name in modules}
+                self.assertEqual({p for p in archive.namelist() if p.endswith(".py")}, paths)
+                for path in paths:
+                    self.assertEqual(archive.read(path), (root / path).read_bytes())
+
     def test_distribution_preserves_code_math_and_links_without_network_assets(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

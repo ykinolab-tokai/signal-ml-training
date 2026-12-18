@@ -15,8 +15,9 @@ python3 scripts/build_handouts.py
 - `build/handouts/`: 各回・補足資料を単独で配布できるHTML
 - `build/handouts.zip`: 全資料をまとめたZIP（展開すると `handouts/` ディレクトリになる）
 
-各回を配布するときは，対応するHTMLファイルを1つだけ渡す。CSS・画像・ライセンス表記はHTML内に埋め込まれており，別ファイルの添付は不要。
+各回の本文は，対応するHTMLファイル1つで読める。CSS・画像・ライセンス表記はHTML内に埋め込まれており，別ファイルの添付は不要。
 たとえば第1回は `build/handouts/01-environment-and-workflow.html` だけを配布する。
+第24回以降の演習用に，ZIPには `25-ml-projects/` の `sensing_inputs.py`，`training.py`，`practice.py` も同梱する。HTMLを個別に配布する場合は，演習用の3ファイルも別途渡す。
 全資料をまとめて配布する場合はZIPを渡し，展開後の `index.html` を入口として使う。
 現在のChrome・Edge・Firefox・Safariなど，MathMLに対応するブラウザを使用する。
 本文・目次・数式の表示にインターネット接続は不要。各回の本文から他の配布資料や外部資料へのリンクを開くには接続が必要。
