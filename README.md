@@ -35,22 +35,22 @@
 
 | 回 | 主題 | 内容 | 資料 |
 | -- | -- | -- | -- |
-| 15 | 年間方針と機械学習の流れ | 年間方針，役割分担，生成 AI 運用，教師あり学習の流れ（データ，モデル，損失，最適化，評価），train・validation・test | [15 年間方針と機械学習の流れ](handouts/15-annual-policy-and-ml-overview.md) |
-| 16 | 連続最適化 | 偏微分と勾配，勾配降下法，学習率，局所解，最小二乗法，確率的勾配降下法 | [16 連続最適化](handouts/16-continuous-optimization.md) |
-| 17 | PyTorch の基礎 | tensor，自動微分，勾配の確認，optimizer，scheduler，学習ループ | [17 PyTorch の基礎](handouts/17-pytorch-basics.md) |
-| 18 | 最尤推定と MAP 推定 | 尤度，最尤推定と損失関数，sigmoid と softmax，MAP 推定と正則化 | [18 最尤推定と MAP 推定](handouts/18-mle-and-map-estimation.md) |
-| 19 | ニューラルネットワークによる回帰と分類 | 多層パーセプトロン，活性化関数，回帰と二乗誤差，分類と交差エントロピー，誤差逆伝播法，学習曲線，過学習と early stopping | [19 ニューラルネットワークによる回帰と分類](handouts/19-neural-network-regression-and-classification.md) |
-| 20 | データパイプライン | Dataset，DataLoader，前処理，augmentation | [20 データパイプライン](handouts/20-data-pipeline-engineering.md) |
-| 21 | 画像のための CNN | 畳み込み層，receptive field，画像分類の baseline，residual block | [21 画像のための CNN](handouts/21-image-model-basics.md) |
-| 22 | 音響表現とモデル | STFT，mel，1D CNN，CRNN | [22 音響表現とモデル](handouts/22-audio-representations-and-models.md) |
-| 23 | transfer learning と fine-tuning | freeze，linear probe，partial fine-tuning | [23 transfer learning と fine-tuning](handouts/23-transfer-learning-and-fine-tuning.md) |
-| 24 | 実験コードの整備 | config，CLI，logging，乱数シード，test，PR と code review | [24 実験コードの整備](handouts/24-experiment-code-engineering.md) |
-| 25 | 年度別発展テーマ 第 1 回 | 選択テーマの問題設定、最小実装、評価観点 | [25 年度別発展テーマ：問題設定](handouts/25-advanced-theme-framing.md) |
-| 26 | 年度別発展テーマ 第 2 回 | 選択テーマの比較実験、失敗分析、改善 | [26 年度別発展テーマ：比較実験](handouts/26-advanced-theme-comparison.md) |
-| 27 | 年度別発展テーマ 第 3 回 | 選択テーマの整理、再利用可能な実装資産化、共有 | [27 年度別発展テーマ：整理](handouts/27-advanced-theme-wrapup.md) |
-| 28 | 統合デモ | 技術デモ、code walkthrough、共通資産反映 | [28 技術デモと walkthrough](handouts/28-technical-demo-and-walkthrough.md) |
+| 15 | 信号処理と教師あり学習 | 第11回の誤差を使って直線を選び，係数・設定・最終評価に使うデータを分ける | [15 信号処理と教師あり学習](handouts/15-annual-policy-and-ml-overview.md) |
+| 16 | 最小二乗法と勾配降下法 | 偏微分を差分で確認し，勾配降下法と正規方程式で同じ直線を求める | [16 最小二乗法と勾配降下法](handouts/16-continuous-optimization.md) |
+| 17 | PyTorch で学習を実装する | 第16回と同じ係数の更新を自動微分で再現し，学習ループを作る | [17 PyTorch で学習を実装する](handouts/17-pytorch-basics.md) |
+| 18 | 線形分類と交差エントロピー | スコアと確率を対応付け，尤度と損失の関係を調べて分類器を学習する | [18 線形分類と交差エントロピー](handouts/18-mle-and-map-estimation.md) |
+| 19 | 多層パーセプトロンと過学習 | 同心円を線形分類器と多層パーセプトロンで分類し，検証損失で重みを選ぶ | [19 多層パーセプトロンと過学習](handouts/19-neural-network-regression-and-classification.md) |
+| 20 | データの分割とミニバッチ学習 | 訓練用の統計量で標準化し，端数のあるバッチの平均損失を検算する | [20 データの分割とミニバッチ学習](handouts/20-data-pipeline-engineering.md) |
+| 21 | 画像のどこに線分があっても向きを分類できるか | 畳み込みとプーリングで線分を分類し，移動の前後で予測を照合する | [21 画像のどこに線分があっても向きを分類できるか](handouts/21-image-model-basics.md) |
+| 22 | 二つの音が鳴る順序をどう残すか | 同じ時間周波数表現から，時間をまとめる範囲だけを変えて順序を判定する | [22 二つの音が鳴る順序をどう残すか](handouts/22-audio-representations-and-models.md) |
+| 23 | 線分の分類で学んだ特徴を十字の分類に使えるか | 学習済みの特徴を固定する場合と更新する場合で，変化した重みを調べる | [23 線分の分類で学んだ特徴を十字の分類に使えるか](handouts/23-transfer-learning-and-fine-tuning.md) |
+| 24 | 実データで学習と検証を再現する | 手書き数字か環境音で入力と予測を照合し，分割のテストと PR を練習する | [24 実データで学習と検証を再現する](handouts/24-experiment-code-engineering.md) |
+| 25 | 画像・音響の機械学習プロジェクト | 画像・音響の 4 題から個人で 1 題を選び，入力と正解を点検して基準となる手法を動かす | [25 画像・音響の機械学習プロジェクト](handouts/25-advanced-theme-framing.md) |
+| 26 | 失敗例から変更を一つ決める | 検証用の例で処理を一つ変え，予想と実際の結果を比べる | [26 失敗例から変更を一つ決める](handouts/26-advanced-theme-comparison.md) |
+| 27 | 同じテスト例で変更の効果を確かめる | 二つの手法を同じ例で評価し，条件別の差と再実行手順を残す | [27 同じテスト例で変更の効果を確かめる](handouts/27-advanced-theme-wrapup.md) |
+| 28 | 機械学習プロジェクトの発表と質疑 | 実験で答えられたことと限界をスライドで 5 分間説明し，質問に答える | [28 機械学習プロジェクトの発表と質疑](handouts/28-technical-demo-and-walkthrough.md) |
 
-第 25〜27 回は、その年度に選んだ 1 つの発展テーマを 3 回に分けて扱う枠です。画像、音響、共通基盤を同じ年度にすべて扱う枠ではありません。候補テーマ別 handout は [`handouts/advanced/`](handouts/advanced/) に記録として残し、学生は 25〜27 の入口 handout から順に作業します。
+第 25〜28 回は，第 13・14 回と同様に各自が 1 題に取り組みます。音響は環境音の要約と複数センサによる検出，画像は暗い画像の数字認識と多重露出画像の合成です。[第 25 回の共通資料](handouts/25-advanced-theme-framing.md) から個別資料を選びます。
 
 ## 配布資料とテンプレート
 
@@ -58,9 +58,9 @@
 
 初めてこのゼミに参加する学生には，演習全問の実施を求めません。2回目の参加となるB4・M1・M2の学生は，昨年度取り組まなかった，または解けなかった演習に取り組みます。
 
-- 学生に直接配布する資料は、すべて Markdown ファイルとして [`handouts/`](handouts/) に配置します。
+- 各回の本文は Markdown ファイルとして [`handouts/`](handouts/) に配置します。
 - HTML版は `python3 scripts/build_handouts.py` で生成できます。各回は `build/handouts/` 内の対応するHTMLファイル1つで配布でき、CSSなどの別添は不要です。全資料の確認には `build/handouts/index.html`、一括配布には `build/handouts.zip` を使います。詳細は [HTML生成の説明](scripts/README.md) を参照してください。
-- 第 25〜27 回の発展テーマ枠は、年度ごとに画像・音響・共通基盤のうち 1 テーマだけを選び、3 回に分けて扱います。各回の入口 handout は `handouts/25-...md` から `handouts/27-...md` に置き、候補テーマ別 handout は [`handouts/advanced/`](handouts/advanced/) に置きます。
+- 第 24 回以降で使う [入力・学習・実行用の Python ファイル](handouts/25-ml-projects/) は，個別資料と合わせて配布します。従来の [発展テーマの候補](handouts/advanced/) は参考用です。
 - 学生用の作業リポジトリは，[第1回の作成手順](handouts/01-environment-and-workflow.md#自分用作業リポジトリの作成)で [作業用テンプレート](https://github.com/ykinolab-tokai/signal-ml-work-template)から作ります。保存先と作業リポジトリ内のPython環境の使い方は [共通手順](handouts/README.md#作業場所と保存先)に従います。説明・結果はコードコメントや既存の結果ファイルに残し，別レポートは必要な課題で指定された場合だけ作ります。
 - 配布資料を執筆するための雛形は [`templates/session-template.md`](templates/session-template.md) に置きます。学生の解答用リポジトリを作るテンプレートとは別のものです。
 - README から各資料へのリンクは相対リンクで統一します。GitHub 上でも clone 後でも追いやすい構成を保つためです。
@@ -78,4 +78,4 @@
 7. 95〜100 分：exit ticket の記入と次回課題の確認。
 
 第 14 回と第 28 回のような統合回だけは、demo の比重を増やし、60 分程度を確保してよいものとします。
-第 14 回のプロジェクト発表ではスライドを使います。持ち時間と構成例は[第 13 回の共通資料](handouts/13-sp-projects.md)を参照してください。
+第 14 回と第 28 回のプロジェクト発表ではスライドを使います。持ち時間と構成例は[第 13 回の共通資料](handouts/13-sp-projects.md)と[第 28 回の発表要領](handouts/28-technical-demo-and-walkthrough.md)を参照してください。
